@@ -1,0 +1,16 @@
+country_code,country_name,count_all,pct_all,count_labelled,currencies,median_positive_cost
+1,India,8652,90.59,8652,Indian Rupees(Rs.),450.0
+216,United States,434,4.54,425,Dollar($),25.0
+215,United Kingdom,80,0.84,80,Pounds(��),40.0
+214,UAE,60,0.63,60,Emirati Diram(AED),145.0
+189,South Africa,60,0.63,60,Rand(R),340.0
+30,Brazil,60,0.63,60,Brazilian Real(R$),100.0
+148,New Zealand,40,0.42,40,NewZealand($),60.0
+208,Turkey,34,0.36,34,Turkish Lira(TL),70.0
+14,Australia,24,0.25,24,Dollar($),20.0
+162,Philippines,22,0.23,22,Botswana Pula(P),1150.0
+94,Indonesia,21,0.22,21,Indonesian Rupiah(IDR),200000.0
+166,Qatar,20,0.21,20,Qatari Rial(QR),185.0
+191,Sri Lanka,20,0.21,20,Sri Lankan Rupee(LKR),2200.0
+184,Singapore,20,0.21,20,Dollar($),80.0
+37,Canada,4,0.04,4,Dollar($),25.0

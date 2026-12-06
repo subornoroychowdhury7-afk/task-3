@@ -1,0 +1,163 @@
+{
+  "source_path": "data\\raw\\Dataset.csv",
+  "source_sha256": "a6dd60a62021bf7e227a7998eb242b40e11b1919c0eb7d4039b1893c541bf33d",
+  "encoding_used": "utf-8",
+  "shape": {
+    "rows": 9551,
+    "columns": 21
+  },
+  "duplicates": {
+    "duplicate_rows": 0,
+    "duplicate_restaurant_ids": 0
+  },
+  "missing_values": {
+    "columns_with_nan": {
+      "Cuisines": 9
+    },
+    "unlabelled_rows": 9,
+    "unlabelled_countries": {
+      "United States": 9
+    },
+    "labelled_rows": 9542
+  },
+  "cuisines_audit": {
+    "distinct_raw_strings": 1825,
+    "single_occurrence_raw_strings": 1278,
+    "unique_individual_cuisines": 145,
+    "single_cuisine_restaurants": 3394,
+    "single_cuisine_pct": 35.57,
+    "distinct_first_cuisines": 119,
+    "first_cuisines_with_lt_5_rows": 48,
+    "majority_first_cuisine": "North Indian",
+    "majority_first_cuisine_count": 2992,
+    "majority_first_cuisine_pct": 31.36,
+    "majority_baseline_accuracy": 0.3136,
+    "top_10_coverage_pct": 73.51,
+    "top_15_coverage_pct": 84.08,
+    "top_15_smallest_count": 150,
+    "top_15_smallest_name": "Desserts",
+    "top_20_coverage_pct": 89.27,
+    "top_15_with_ge_97pct_india": [
+      "North Indian",
+      "Fast Food",
+      "Bakery",
+      "South Indian",
+      "Mithai",
+      "Street Food",
+      "Continental",
+      "Mughlai",
+      "Ice Cream"
+    ],
+    "american_india_pct": 47.48
+  },
+  "geography_audit": {
+    "n_countries": 15,
+    "india_rows_all": 8652,
+    "india_pct_all": 90.59,
+    "india_rows_labelled": 8652,
+    "india_pct_labelled": 90.67,
+    "n_cities": 141,
+    "n_localities": 1208
+  },
+  "disguised_missing_values": {
+    "zero_lat_and_lon": 497,
+    "zero_lat_or_lon": 499,
+    "zero_aggregate_rating": 2148,
+    "zero_rating_matches_not_rated_1_to_1": true,
+    "zero_cost_all": 18,
+    "zero_cost_labelled": 15
+  },
+  "currency_and_cost_audit": {
+    "cost_min_all": 0.0,
+    "cost_max_all": 800000.0,
+    "country_162_currency_counts": {
+      "Botswana Pula(P)": 22
+    },
+    "dollar_countries": [
+      "Australia",
+      "Canada",
+      "Singapore",
+      "United States"
+    ],
+    "corrupted_pound_currency_repr": [
+      "'Pounds(\ufffd\ufffd)'"
+    ]
+  },
+  "redundant_or_low_signal_columns": {
+    "switch_to_order_menu_counts": {
+      "No": 9551
+    },
+    "is_delivering_now_counts": {
+      "No": 9517,
+      "Yes": 34
+    },
+    "rating_bands": [
+      {
+        "rating_color": "Dark Green",
+        "rating_text": "Excellent",
+        "count": 301,
+        "min_rating": 4.5,
+        "max_rating": 4.9
+      },
+      {
+        "rating_color": "Green",
+        "rating_text": "Very Good",
+        "count": 1079,
+        "min_rating": 4.0,
+        "max_rating": 4.4
+      },
+      {
+        "rating_color": "Orange",
+        "rating_text": "Average",
+        "count": 3737,
+        "min_rating": 2.5,
+        "max_rating": 3.4
+      },
+      {
+        "rating_color": "Red",
+        "rating_text": "Poor",
+        "count": 186,
+        "min_rating": 1.8,
+        "max_rating": 2.4
+      },
+      {
+        "rating_color": "White",
+        "rating_text": "Not rated",
+        "count": 2148,
+        "min_rating": 0.0,
+        "max_rating": 0.0
+      },
+      {
+        "rating_color": "Yellow",
+        "rating_text": "Good",
+        "count": 2100,
+        "min_rating": 3.5,
+        "max_rating": 3.9
+      }
+    ],
+    "address_nunique": 8918,
+    "locality_verbose_nunique": 1265,
+    "locality_verbose_contains_locality_rows": 9551
+  },
+  "chains_audit": {
+    "unique_exact_names_all": 7446,
+    "repeated_exact_names_all": 734,
+    "rows_in_repeated_names_all": 2839,
+    "rows_in_repeated_names_pct_all": 29.72,
+    "repeated_exact_names_labelled": 734,
+    "rows_in_repeated_names_labelled": 2839,
+    "rows_in_repeated_names_pct_labelled": 29.75,
+    "top_10_chains": {
+      "Cafe Coffee Day": 83,
+      "Domino's Pizza": 79,
+      "Subway": 63,
+      "Green Chick Chop": 51,
+      "McDonald's": 48,
+      "Keventers": 34,
+      "Pizza Hut": 30,
+      "Giani": 29,
+      "Baskin Robbins": 28,
+      "Barbeque Nation": 26
+    }
+  }
+}
