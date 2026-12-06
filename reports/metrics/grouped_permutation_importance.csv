@@ -1,0 +1,6 @@
+feature_family,n_raw_columns,macro_f1_drop_mean,macro_f1_drop_std
+Name Text (Restaurant Name),1,0.3728,0.0098
+Price & Country-Rel Cost,2,0.115,0.0086
+"Location (Country, City, Locality, Lat/Lon)",5,0.0954,0.006
+"Rating & Popularity (Rating, Votes)",2,0.0182,0.008
+"Service Flags (Booking, Delivery)",2,0.0074,0.0031

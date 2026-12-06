@@ -1,0 +1,182 @@
+{
+  "india_vs_non_india": [
+    {
+      "slice": "India (Country Code 1)",
+      "n_rows": 1724,
+      "pct_of_test": 90.36,
+      "n_true_classes_present": 16,
+      "accuracy": 0.5389,
+      "macro_f1_present_classes": 0.4577
+    },
+    {
+      "slice": "Non-India (14 Countries)",
+      "n_rows": 184,
+      "pct_of_test": 9.64,
+      "n_true_classes_present": 9,
+      "accuracy": 0.5761,
+      "macro_f1_present_classes": 0.2347
+    }
+  ],
+  "top_cities": [
+    {
+      "slice": "City: New Delhi",
+      "n_rows": 1101,
+      "pct_of_test": 57.7,
+      "n_true_classes_present": 16,
+      "accuracy": 0.5522,
+      "macro_f1_present_classes": 0.4715
+    },
+    {
+      "slice": "City: Gurgaon",
+      "n_rows": 223,
+      "pct_of_test": 11.69,
+      "n_true_classes_present": 16,
+      "accuracy": 0.5471,
+      "macro_f1_present_classes": 0.4364
+    },
+    {
+      "slice": "City: Noida",
+      "n_rows": 222,
+      "pct_of_test": 11.64,
+      "n_true_classes_present": 15,
+      "accuracy": 0.5541,
+      "macro_f1_present_classes": 0.3699
+    },
+    {
+      "slice": "City: Faridabad",
+      "n_rows": 45,
+      "pct_of_test": 2.36,
+      "n_true_classes_present": 12,
+      "accuracy": 0.6889,
+      "macro_f1_present_classes": 0.47
+    },
+    {
+      "slice": "City: Goa",
+      "n_rows": 9,
+      "pct_of_test": 0.47,
+      "n_true_classes_present": 4,
+      "accuracy": 0.1111,
+      "macro_f1_present_classes": 0.0556
+    },
+    {
+      "slice": "All Other Cities",
+      "n_rows": 308,
+      "pct_of_test": 16.14,
+      "n_true_classes_present": 15,
+      "accuracy": 0.487,
+      "macro_f1_present_classes": 0.3061
+    }
+  ],
+  "single_vs_multi_cuisine": [
+    {
+      "slice": "Single-cuisine restaurants (1 label)",
+      "n_rows": 716,
+      "pct_of_test": 37.53,
+      "n_true_classes_present": 16,
+      "accuracy": 0.6592,
+      "macro_f1_present_classes": 0.5616
+    },
+    {
+      "slice": "Multi-cuisine restaurants (2+ labels)",
+      "n_rows": 1192,
+      "pct_of_test": 62.47,
+      "n_true_classes_present": 16,
+      "accuracy": 0.4723,
+      "macro_f1_present_classes": 0.416
+    }
+  ],
+  "any_listed_cuisine_match_rate": {
+    "overall": 0.7023,
+    "multi_cuisine_only": 0.7282
+  },
+  "chain_memorisation_gap": {
+    "strict_accuracy": 0.5425,
+    "standard_accuracy": 0.6082,
+    "accuracy_gap_pts": 6.57,
+    "strict_macro_f1": 0.4963,
+    "standard_macro_f1": 0.5857,
+    "macro_f1_gap_pts": 8.94
+  },
+  "location_ablation_on_test": {
+    "full_accuracy": 0.5425,
+    "no_location_accuracy": 0.5299,
+    "accuracy_drop_pts": 1.26,
+    "full_macro_f1": 0.4963,
+    "no_location_macro_f1": 0.4866,
+    "macro_f1_drop_pts": 0.97
+  },
+  "best_cuisines_strict": [
+    {
+      "cuisine": "Bakery",
+      "precision": 0.7246,
+      "recall": 0.8,
+      "f1_score": 0.7605,
+      "support": 125
+    },
+    {
+      "cuisine": "Ice Cream",
+      "precision": 0.8333,
+      "recall": 0.6944,
+      "f1_score": 0.7576,
+      "support": 36
+    },
+    {
+      "cuisine": "Pizza",
+      "precision": 0.8,
+      "recall": 0.7179,
+      "f1_score": 0.7568,
+      "support": 39
+    },
+    {
+      "cuisine": "Cafe",
+      "precision": 0.5912,
+      "recall": 0.8629,
+      "f1_score": 0.7016,
+      "support": 124
+    },
+    {
+      "cuisine": "Mithai",
+      "precision": 0.5441,
+      "recall": 0.7551,
+      "f1_score": 0.6325,
+      "support": 49
+    }
+  ],
+  "worst_cuisines_strict": [
+    {
+      "cuisine": "Desserts",
+      "precision": 0.1,
+      "recall": 0.0667,
+      "f1_score": 0.08,
+      "support": 30
+    },
+    {
+      "cuisine": "Italian",
+      "precision": 0.3,
+      "recall": 0.1915,
+      "f1_score": 0.2338,
+      "support": 47
+    },
+    {
+      "cuisine": "Mughlai",
+      "precision": 0.2055,
+      "recall": 0.3488,
+      "f1_score": 0.2586,
+      "support": 43
+    },
+    {
+      "cuisine": "Continental",
+      "precision": 0.2603,
+      "recall": 0.4043,
+      "f1_score": 0.3167,
+      "support": 47
+    },
+    {
+      "cuisine": "Fast Food",
+      "precision": 0.3656,
+      "recall": 0.5037,
+      "f1_score": 0.4237,
+      "support": 135
+    }
+  ]
+}

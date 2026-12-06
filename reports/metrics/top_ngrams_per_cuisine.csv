@@ -1,0 +1,129 @@
+cuisine,rank,ngram,coef_weight
+American,1,'kfc',3.882
+American,2,'kf',3.5083
+American,3,'fc',3.4601
+American,4,'bwa',2.5751
+American,5,'ubw',2.5751
+American,6,'subw',2.5751
+American,7,'bway',2.5751
+American,8,'ubwa',2.5751
+Bakery,1,'bak',4.5864
+Bakery,2,'ake',4.5221
+Bakery,3,'cak',4.4494
+Bakery,4,'cake',4.4494
+Bakery,5,'ak',3.8389
+Bakery,6,'bake',3.8373
+Bakery,7,' cak',3.4299
+Bakery,8,'ke',3.3687
+Cafe,1,'up',3.4769
+Cafe,2,'af',3.1001
+Cafe,3,'fe',3.0711
+Cafe,4,'caf',3.0566
+Cafe,5,'tag',2.9862
+Cafe,6,'tea',2.8614
+Cafe,7,'te',2.7945
+Cafe,8,'afe ',2.7687
+Chinese,1,'wo',3.5256
+Chinese,2,'chin',3.3472
+Chinese,3,'wok',3.1979
+Chinese,4,'chi',3.099
+Chinese,5,'hina',3.0303
+Chinese,6,'ao',2.8406
+Chinese,7,'ng',2.7704
+Chinese,8,'hin',2.7328
+Continental,1,'fe b',2.9789
+Continental,2,'sty',2.8688
+Continental,3,'d ',2.7503
+Continental,4,'asty',2.6016
+Continental,5,'iv',2.4478
+Continental,6,'ip ',2.4293
+Continental,7,'ruk',2.3557
+Continental,8,'hoo',2.334
+Desserts,1,'tz',4.6217
+Desserts,2,'ug',3.5786
+Desserts,3,'da',3.4449
+Desserts,4,'pie',3.3849
+Desserts,5,'oco',3.3198
+Desserts,6,'ol',3.0767
+Desserts,7,'oc',2.6929
+Desserts,8,'coc',2.6919
+Fast Food,1,'! ',2.7255
+Fast Food,2,'ger',2.5434
+Fast Food,3,'22',2.4693
+Fast Food,4,'roll',2.4335
+Fast Food,5,'aap',2.3709
+Fast Food,6,'x c',2.3449
+Fast Food,7,'ies',2.3418
+Fast Food,8,'rol',2.3119
+Ice Cream,1,'iani',3.8316
+Ice Cream,2,'ins',3.7125
+Ice Cream,3,'gian',3.6582
+Ice Cream,4,'gia',3.5623
+Ice Cream,5,'bins',3.2193
+Ice Cream,6,'ani',3.0388
+Ice Cream,7,'ian',2.8165
+Ice Cream,8,'crea',2.8149
+Italian,1,'hu',3.0489
+Italian,2,'a h',2.9879
+Italian,3,'past',2.9377
+Italian,4,'asta',2.6805
+Italian,5,'pas',2.646
+Italian,6,'za h',2.5803
+Italian,7,'dies',2.532
+Italian,8,'it',2.4154
+Mithai,1,' swe',3.0565
+Mithai,2,'pala',3.0331
+Mithai,3,'eet ',2.851
+Mithai,4,'la',2.7212
+Mithai,5,'ala',2.6796
+Mithai,6,' sw',2.6662
+Mithai,7,'weet',2.6142
+Mithai,8,'swee',2.6134
+Mughlai,1,'al',3.4317
+Mughlai,2,'suf',3.4092
+Mughlai,3,'sg',3.3781
+Mughlai,4,'hm',3.0476
+Mughlai,5,'kh',3.0341
+Mughlai,6,'rp',2.8694
+Mughlai,7,'ka',2.838
+Mughlai,8,'ab',2.8084
+North Indian,1,'aa',2.2992
+North Indian,2,'kha',2.0757
+North Indian,3,'haba',2.046
+North Indian,4,'ha',2.0225
+North Indian,5,' dh',1.9677
+North Indian,6,' dha',1.9677
+North Indian,7,'ind',1.906
+North Indian,8,'oj',1.8998
+Other,1,'ui',2.9016
+Other,2,'ala',2.3746
+Other,3,'ger ',2.3735
+Other,4,'uice',2.2847
+Other,5,'juic',2.2847
+Other,6,'jui',2.2847
+Other,7,'meat',2.2138
+Other,8,' bir',2.2042
+Pizza,1,'iz',4.6103
+Pizza,2,'piz',4.2589
+Pizza,3,'pizz',4.2589
+Pizza,4,'izz',4.04
+Pizza,5,'izza',3.9805
+Pizza,6,'zza',3.8616
+Pizza,7,'dec',3.8509
+Pizza,8,'zz',3.726
+South Indian,1,'na',4.2544
+South Indian,2,'va',3.9304
+South Indian,3,'dosa',3.8722
+South Indian,4,'dos',3.8722
+South Indian,5,'osa',3.4167
+South Indian,6,' rat',3.3349
+South Indian,7,'osa ',3.2472
+South Indian,8,'idl',3.1109
+Street Food,1,'iml',3.8041
+Street Food,2,'ml',3.2773
+Street Food,3,'hat',3.0182
+Street Food,4,'chat',2.9355
+Street Food,5,'mak',2.6595
+Street Food,6,'et f',2.5155
+Street Food,7,'ke m',2.4942
+Street Food,8,' ma',2.4766

@@ -1,0 +1,11 @@
+true_cuisine,predicted_cuisine,count,pct_of_true_class
+North Indian,Chinese,68,11.35
+Other,Fast Food,42,13.64
+Other,North Indian,39,12.66
+North Indian,Mughlai,38,6.34
+North Indian,Fast Food,32,5.34
+Chinese,North Indian,30,17.54
+Other,Cafe,26,8.44
+North Indian,Continental,24,4.01
+American,Other,23,42.59
+Other,Chinese,23,7.47
