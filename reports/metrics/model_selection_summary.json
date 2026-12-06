@@ -1,0 +1,72 @@
+{
+  "include_locality": false,
+  "selection_rule": "Highest strict-CV macro-F1; prefer simpler model if within 0.003",
+  "selected_model_family": "logistic_regression",
+  "selected_best_params": {
+    "features__preprocess__name_tfidf__min_df": 2,
+    "features__preprocess__name_tfidf__max_features": 10000,
+    "features__preprocess__name_tfidf__analyzer": "char",
+    "features__preprocess__city_ohe__min_frequency": 25,
+    "clf__class_weight": "balanced",
+    "clf__C": 8.0
+  },
+  "selected_cv_macro_f1": 0.4316,
+  "selected_cv_accuracy": 0.5001,
+  "candidates": {
+    "logistic_regression": {
+      "model_family": "logistic_regression",
+      "best_params": {
+        "features__preprocess__name_tfidf__min_df": 2,
+        "features__preprocess__name_tfidf__max_features": 10000,
+        "features__preprocess__name_tfidf__analyzer": "char",
+        "features__preprocess__city_ohe__min_frequency": 25,
+        "clf__class_weight": "balanced",
+        "clf__C": 8.0
+      },
+      "cv_macro_f1_mean": 0.4316,
+      "cv_macro_f1_std": 0.0408,
+      "cv_accuracy_mean": 0.5001,
+      "cv_balanced_acc_mean": 0.4417,
+      "oof_macro_f1_without_other": 0.4595,
+      "oof_accuracy_without_other": 0.5164,
+      "search_seconds": 112.06
+    },
+    "random_forest": {
+      "model_family": "random_forest",
+      "best_params": {
+        "features__preprocess__name_tfidf__max_features": 5000,
+        "clf__n_estimators": 200,
+        "clf__min_samples_leaf": 2,
+        "clf__max_features": 0.03,
+        "clf__max_depth": null,
+        "clf__class_weight": "balanced_subsample"
+      },
+      "cv_macro_f1_mean": 0.4021,
+      "cv_macro_f1_std": 0.0444,
+      "cv_accuracy_mean": 0.521,
+      "cv_balanced_acc_mean": 0.3927,
+      "oof_macro_f1_without_other": 0.4146,
+      "oof_accuracy_without_other": 0.5318,
+      "search_seconds": 113.54
+    },
+    "lightgbm": {
+      "model_family": "lightgbm",
+      "best_params": {
+        "features__preprocess__name_tfidf__max_features": 8000,
+        "clf__num_leaves": 15,
+        "clf__n_estimators": 120,
+        "clf__min_child_samples": 10,
+        "clf__learning_rate": 0.05,
+        "clf__colsample_bytree": 0.5,
+        "clf__class_weight": "balanced"
+      },
+      "cv_macro_f1_mean": 0.4221,
+      "cv_macro_f1_std": 0.0416,
+      "cv_accuracy_mean": 0.5011,
+      "cv_balanced_acc_mean": 0.4346,
+      "oof_macro_f1_without_other": 0.4457,
+      "oof_accuracy_without_other": 0.5107,
+      "search_seconds": 145.71
+    }
+  }
+}

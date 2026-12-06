@@ -1,0 +1,8 @@
+model,model_family,class_weight,cv_macro_f1_mean,cv_macro_f1_std,cv_accuracy_mean,cv_accuracy_std,cv_balanced_acc_mean,cv_weighted_f1_mean,cv_top3_acc_mean,oof_macro_f1_without_other,oof_accuracy_without_other,total_fit_seconds
+LightGBM (Balanced),lightgbm,balanced,0.4075,0.039,0.5384,0.0309,0.3825,0.5144,0.7804,0.4169,0.5346,186.9
+Random Forest (Balanced Subsample),random_forest,balanced,0.399,0.0511,0.5001,0.0377,0.4008,0.488,0.7818,0.4162,0.5121,53.01
+Logistic Regression (Balanced),logistic_regression,balanced,0.3982,0.0367,0.4357,0.034,0.4459,0.4511,0.7422,0.4305,0.4644,30.73
+Logistic Regression (Unweighted),logistic_regression,None,0.3844,0.0387,0.5457,0.0335,0.3555,0.504,0.7967,0.3942,0.5535,38.83
+LightGBM (Unweighted),lightgbm,None,0.3745,0.044,0.5383,0.0318,0.3412,0.4984,0.7785,0.3786,0.5356,178.99
+Random Forest (Unweighted),random_forest,None,0.348,0.0464,0.5301,0.0306,0.3281,0.4731,0.7949,0.3522,0.5396,47.98
+Dummy (Most Frequent),dummy,None,0.0298,0.0003,0.3135,0.0038,0.0625,0.1497,0.3655,0.0362,0.3726,2.0
