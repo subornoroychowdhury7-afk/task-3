@@ -1,0 +1,16 @@
+country_code,country_name,train_rows,train_pct,strict_test_rows,n_true_classes_present,accuracy,macro_f1_present_classes,top_3_accuracy
+1,India,6928,90.75,1724,16,0.5389,0.4577,0.8028
+216,United States,327,4.28,98,6,0.5612,0.3736,0.9286
+215,United Kingdom,62,0.81,18,3,0.6111,0.2716,0.8333
+30,Brazil,46,0.6,14,2,0.8571,0.48,0.9286
+189,South Africa,50,0.65,10,4,0.3,0.125,0.8
+214,UAE,50,0.65,10,3,0.9,0.641,0.9
+148,New Zealand,32,0.42,8,3,0.375,0.2,0.875
+14,Australia,16,0.21,8,1,0.25,0.4,1.0
+162,Philippines,16,0.21,6,3,0.6667,0.5833,0.6667
+208,Turkey,30,0.39,4,1,0.75,0.8571,1.0
+166,Qatar,16,0.21,4,3,0.5,0.2222,0.75
+94,Indonesia,19,0.25,2,1,1.0,1.0,1.0
+184,Singapore,19,0.25,1,1,0.0,0.0,1.0
+191,Sri Lanka,19,0.25,1,1,0.0,0.0,0.0
+37,Canada,4,0.05,0,0,,,

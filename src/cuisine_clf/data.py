@@ -565,11 +565,18 @@ NON_FEATURE_COLUMNS = ("Cuisines",)
 
 
 def build_chain_group_key(name: object) -> str:
-    """Normalise Restaurant Name into a chain-grouping key, never used as a feature.
+    """Normalise Restaurant Name into a heuristic chain-grouping key, never used as a feature.
 
     Strips trailing '(branch)' and ' - branch' suffixes iteratively, removes
     punctuation, and collapses whitespace so outlets of the same chain stay in the
     same CV/test fold.
+
+    Limitation: Name normalisation is only an approximate proxy for parent-brand
+    identity, not an authoritative corporate ownership registry. Distinct brand
+    wordings (e.g., 'Pizza Hut' vs. 'Pizza Hut Delivery') remain separate groups,
+    so zero overlap in normalised names does not guarantee complete parent-brand
+    isolation. Conversely, avoiding overly aggressive prefix stripping prevents
+    merging unrelated restaurants.
     """
     raw = "" if name is None or (isinstance(name, float) and np.isnan(name)) else str(name)
     s = raw.lower().strip()

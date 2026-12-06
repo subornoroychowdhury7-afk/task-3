@@ -1,0 +1,434 @@
+{
+  "evaluation_scope": "strict_train_5fold_grouped_oof (n=7,634; held-out strict test untouched)",
+  "brier_convention": "multiclass_brier_sum = (1/N) * sum_i sum_k (p_ik - y_ik)^2 in [0, 2]; multiclass_brier_mean_per_class = multiclass_brier_sum / 16.",
+  "decision": "Retain existing uncalibrated balanced Logistic Regression model and label outputs as 'uncalibrated model scores'. Group-aware One-vs-Rest calibration (sigmoid/isotonic) marginally lowers multiclass log loss (1.5872 -> 1.5457) by shrinking probabilities back toward the 31.4% North Indian majority prior, but worsens top-1 ECE (0.0617 -> 0.1054 / 0.0806) and severely degrades the headline Macro-F1 metric (0.4402 -> 0.3753 / 0.3724).",
+  "retained_is_calibrated": false,
+  "methods": {
+    "uncalibrated_balanced": {
+      "label": "Uncalibrated Balanced LR (Packaged)",
+      "multiclass_log_loss": 1.5872,
+      "multiclass_brier_sum": 0.6602,
+      "multiclass_brier_mean_per_class": 0.0413,
+      "top1_ece": 0.0617,
+      "oof_macro_f1": 0.4402,
+      "oof_accuracy": 0.5008,
+      "oof_top3_accuracy": 0.7738,
+      "reliability_bins": [
+        {
+          "bin": 1,
+          "range": "[0.0, 0.1]",
+          "count": 0,
+          "mean_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin": 2,
+          "range": "[0.1, 0.2]",
+          "count": 109,
+          "mean_confidence": 0.1787,
+          "empirical_accuracy": 0.1927
+        },
+        {
+          "bin": 3,
+          "range": "[0.2, 0.3]",
+          "count": 881,
+          "mean_confidence": 0.2591,
+          "empirical_accuracy": 0.2463
+        },
+        {
+          "bin": 4,
+          "range": "[0.3, 0.4]",
+          "count": 1331,
+          "mean_confidence": 0.3509,
+          "empirical_accuracy": 0.3306
+        },
+        {
+          "bin": 5,
+          "range": "[0.4, 0.5]",
+          "count": 1273,
+          "mean_confidence": 0.4491,
+          "empirical_accuracy": 0.4187
+        },
+        {
+          "bin": 6,
+          "range": "[0.5, 0.6]",
+          "count": 971,
+          "mean_confidence": 0.5476,
+          "empirical_accuracy": 0.4655
+        },
+        {
+          "bin": 7,
+          "range": "[0.6, 0.7]",
+          "count": 742,
+          "mean_confidence": 0.6487,
+          "empirical_accuracy": 0.5916
+        },
+        {
+          "bin": 8,
+          "range": "[0.7, 0.8]",
+          "count": 725,
+          "mean_confidence": 0.75,
+          "empirical_accuracy": 0.64
+        },
+        {
+          "bin": 9,
+          "range": "[0.8, 0.9]",
+          "count": 722,
+          "mean_confidence": 0.8502,
+          "empirical_accuracy": 0.7355
+        },
+        {
+          "bin": 10,
+          "range": "[0.9, 1.0]",
+          "count": 880,
+          "mean_confidence": 0.9474,
+          "empirical_accuracy": 0.825
+        }
+      ]
+    },
+    "calibrated_sigmoid": {
+      "label": "Group-CV Platt Sigmoid Calibration",
+      "multiclass_log_loss": 1.5457,
+      "multiclass_brier_sum": 0.6429,
+      "multiclass_brier_mean_per_class": 0.0402,
+      "top1_ece": 0.1054,
+      "oof_macro_f1": 0.3753,
+      "oof_accuracy": 0.5355,
+      "oof_top3_accuracy": 0.7807,
+      "reliability_bins": [
+        {
+          "bin": 1,
+          "range": "[0.0, 0.1]",
+          "count": 0,
+          "mean_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin": 2,
+          "range": "[0.1, 0.2]",
+          "count": 85,
+          "mean_confidence": 0.1846,
+          "empirical_accuracy": 0.2706
+        },
+        {
+          "bin": 3,
+          "range": "[0.2, 0.3]",
+          "count": 1068,
+          "mean_confidence": 0.2624,
+          "empirical_accuracy": 0.2566
+        },
+        {
+          "bin": 4,
+          "range": "[0.3, 0.4]",
+          "count": 2116,
+          "mean_confidence": 0.352,
+          "empirical_accuracy": 0.3965
+        },
+        {
+          "bin": 5,
+          "range": "[0.4, 0.5]",
+          "count": 2138,
+          "mean_confidence": 0.4501,
+          "empirical_accuracy": 0.5669
+        },
+        {
+          "bin": 6,
+          "range": "[0.5, 0.6]",
+          "count": 1457,
+          "mean_confidence": 0.5433,
+          "empirical_accuracy": 0.7282
+        },
+        {
+          "bin": 7,
+          "range": "[0.6, 0.7]",
+          "count": 679,
+          "mean_confidence": 0.6421,
+          "empirical_accuracy": 0.8733
+        },
+        {
+          "bin": 8,
+          "range": "[0.7, 0.8]",
+          "count": 91,
+          "mean_confidence": 0.7206,
+          "empirical_accuracy": 0.9451
+        },
+        {
+          "bin": 9,
+          "range": "[0.8, 0.9]",
+          "count": 0,
+          "mean_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin": 10,
+          "range": "[0.9, 1.0]",
+          "count": 0,
+          "mean_confidence": null,
+          "empirical_accuracy": null
+        }
+      ]
+    },
+    "calibrated_isotonic": {
+      "label": "Group-CV Isotonic Calibration",
+      "multiclass_log_loss": 1.5863,
+      "multiclass_brier_sum": 0.6365,
+      "multiclass_brier_mean_per_class": 0.0398,
+      "top1_ece": 0.0806,
+      "oof_macro_f1": 0.3724,
+      "oof_accuracy": 0.5356,
+      "oof_top3_accuracy": 0.7793,
+      "reliability_bins": [
+        {
+          "bin": 1,
+          "range": "[0.0, 0.1]",
+          "count": 0,
+          "mean_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin": 2,
+          "range": "[0.1, 0.2]",
+          "count": 89,
+          "mean_confidence": 0.1844,
+          "empirical_accuracy": 0.2135
+        },
+        {
+          "bin": 3,
+          "range": "[0.2, 0.3]",
+          "count": 904,
+          "mean_confidence": 0.2588,
+          "empirical_accuracy": 0.2423
+        },
+        {
+          "bin": 4,
+          "range": "[0.3, 0.4]",
+          "count": 1715,
+          "mean_confidence": 0.3531,
+          "empirical_accuracy": 0.3878
+        },
+        {
+          "bin": 5,
+          "range": "[0.4, 0.5]",
+          "count": 1946,
+          "mean_confidence": 0.4498,
+          "empirical_accuracy": 0.5082
+        },
+        {
+          "bin": 6,
+          "range": "[0.5, 0.6]",
+          "count": 1738,
+          "mean_confidence": 0.5472,
+          "empirical_accuracy": 0.668
+        },
+        {
+          "bin": 7,
+          "range": "[0.6, 0.7]",
+          "count": 983,
+          "mean_confidence": 0.6418,
+          "empirical_accuracy": 0.823
+        },
+        {
+          "bin": 8,
+          "range": "[0.7, 0.8]",
+          "count": 255,
+          "mean_confidence": 0.7363,
+          "empirical_accuracy": 0.8784
+        },
+        {
+          "bin": 9,
+          "range": "[0.8, 0.9]",
+          "count": 4,
+          "mean_confidence": 0.8115,
+          "empirical_accuracy": 0.75
+        },
+        {
+          "bin": 10,
+          "range": "[0.9, 1.0]",
+          "count": 0,
+          "mean_confidence": null,
+          "empirical_accuracy": null
+        }
+      ]
+    },
+    "uncalibrated_unweighted": {
+      "label": "Uncalibrated Unweighted LR (Reference)",
+      "multiclass_log_loss": 1.5347,
+      "multiclass_brier_sum": 0.6279,
+      "multiclass_brier_mean_per_class": 0.0392,
+      "top1_ece": 0.1066,
+      "oof_macro_f1": 0.428,
+      "oof_accuracy": 0.5396,
+      "oof_top3_accuracy": 0.7869,
+      "reliability_bins": [
+        {
+          "bin": 1,
+          "range": "[0.0, 0.1]",
+          "count": 0,
+          "mean_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin": 2,
+          "range": "[0.1, 0.2]",
+          "count": 22,
+          "mean_confidence": 0.1864,
+          "empirical_accuracy": 0.1364
+        },
+        {
+          "bin": 3,
+          "range": "[0.2, 0.3]",
+          "count": 384,
+          "mean_confidence": 0.263,
+          "empirical_accuracy": 0.2057
+        },
+        {
+          "bin": 4,
+          "range": "[0.3, 0.4]",
+          "count": 918,
+          "mean_confidence": 0.3533,
+          "empirical_accuracy": 0.2745
+        },
+        {
+          "bin": 5,
+          "range": "[0.4, 0.5]",
+          "count": 1037,
+          "mean_confidence": 0.4529,
+          "empirical_accuracy": 0.3645
+        },
+        {
+          "bin": 6,
+          "range": "[0.5, 0.6]",
+          "count": 968,
+          "mean_confidence": 0.5481,
+          "empirical_accuracy": 0.4184
+        },
+        {
+          "bin": 7,
+          "range": "[0.6, 0.7]",
+          "count": 964,
+          "mean_confidence": 0.6496,
+          "empirical_accuracy": 0.5425
+        },
+        {
+          "bin": 8,
+          "range": "[0.7, 0.8]",
+          "count": 946,
+          "mean_confidence": 0.7509,
+          "empirical_accuracy": 0.6332
+        },
+        {
+          "bin": 9,
+          "range": "[0.8, 0.9]",
+          "count": 1118,
+          "mean_confidence": 0.8516,
+          "empirical_accuracy": 0.7361
+        },
+        {
+          "bin": 10,
+          "range": "[0.9, 1.0]",
+          "count": 1277,
+          "mean_confidence": 0.9513,
+          "empirical_accuracy": 0.8277
+        }
+      ]
+    }
+  },
+  "per_class_brier_ovr": [
+    {
+      "cuisine": "American",
+      "support_train": 224,
+      "brier_uncalibrated_balanced": 0.029,
+      "brier_calibrated_sigmoid": 0.0269
+    },
+    {
+      "cuisine": "Bakery",
+      "support_train": 496,
+      "brier_uncalibrated_balanced": 0.0306,
+      "brier_calibrated_sigmoid": 0.0322
+    },
+    {
+      "cuisine": "Cafe",
+      "support_train": 493,
+      "brier_uncalibrated_balanced": 0.0446,
+      "brier_calibrated_sigmoid": 0.0472
+    },
+    {
+      "cuisine": "Chinese",
+      "support_train": 684,
+      "brier_uncalibrated_balanced": 0.0618,
+      "brier_calibrated_sigmoid": 0.0636
+    },
+    {
+      "cuisine": "Continental",
+      "support_train": 188,
+      "brier_uncalibrated_balanced": 0.0301,
+      "brier_calibrated_sigmoid": 0.0227
+    },
+    {
+      "cuisine": "Desserts",
+      "support_train": 120,
+      "brier_uncalibrated_balanced": 0.0175,
+      "brier_calibrated_sigmoid": 0.0145
+    },
+    {
+      "cuisine": "Fast Food",
+      "support_train": 537,
+      "brier_uncalibrated_balanced": 0.0624,
+      "brier_calibrated_sigmoid": 0.0593
+    },
+    {
+      "cuisine": "Ice Cream",
+      "support_train": 142,
+      "brier_uncalibrated_balanced": 0.0145,
+      "brier_calibrated_sigmoid": 0.0146
+    },
+    {
+      "cuisine": "Italian",
+      "support_train": 187,
+      "brier_uncalibrated_balanced": 0.0212,
+      "brier_calibrated_sigmoid": 0.0217
+    },
+    {
+      "cuisine": "Mithai",
+      "support_train": 197,
+      "brier_uncalibrated_balanced": 0.0129,
+      "brier_calibrated_sigmoid": 0.0126
+    },
+    {
+      "cuisine": "Mughlai",
+      "support_train": 172,
+      "brier_uncalibrated_balanced": 0.0274,
+      "brier_calibrated_sigmoid": 0.0206
+    },
+    {
+      "cuisine": "North Indian",
+      "support_train": 2393,
+      "brier_uncalibrated_balanced": 0.1577,
+      "brier_calibrated_sigmoid": 0.1525
+    },
+    {
+      "cuisine": "Other",
+      "support_train": 1211,
+      "brier_uncalibrated_balanced": 0.1057,
+      "brier_calibrated_sigmoid": 0.1062
+    },
+    {
+      "cuisine": "Pizza",
+      "support_train": 193,
+      "brier_uncalibrated_balanced": 0.0095,
+      "brier_calibrated_sigmoid": 0.0128
+    },
+    {
+      "cuisine": "South Indian",
+      "support_train": 209,
+      "brier_uncalibrated_balanced": 0.0167,
+      "brier_calibrated_sigmoid": 0.0178
+    },
+    {
+      "cuisine": "Street Food",
+      "support_train": 188,
+      "brier_uncalibrated_balanced": 0.0186,
+      "brier_calibrated_sigmoid": 0.0175
+    }
+  ]
+}

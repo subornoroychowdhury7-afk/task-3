@@ -91,54 +91,55 @@ def _encode_yes_no(series: pd.Series) -> pd.Series:
 
 
 class RestaurantRawCleaner(BaseEstimator, TransformerMixin):
-    """Stateless row-level cleaner converting disguised zeros into NaN + flags.
+    """Stateless row-level cleaner converting disguised zeros, infinities, and out-of-range values into NaN + flags.
 
-    - Converts Latitude == 0 or Longitude == 0 to NaN and adds `geo_missing`.
-    - Converts Aggregate rating == 0 to NaN and adds `is_rated`.
-    - Converts Average Cost for two <= 0 to NaN and adds `cost_missing`.
-    - Applies log1p to non-negative Votes -> `log_votes`.
+    - Sanitizes +-inf to NaN across all numeric columns before downstream imputation.
+    - Converts Latitude == 0 or outside [-90, 90] and Longitude == 0 or outside [-180, 180] to NaN + `geo_missing`.
+    - Converts Aggregate rating <= 0 or > 5 to NaN + `is_rated`.
+    - Converts Average Cost for two <= 0 to NaN + `cost_missing`.
+    - Converts negative Votes to NaN and applies log1p -> `log_votes`.
+    - Converts Price range outside [1, 4] to NaN.
     - Normalises Country Code to string, Yes/No flags to 1/0, and drops unused/leaky columns.
     """
 
     def fit(self, X: pd.DataFrame, y: object = None) -> "RestaurantRawCleaner":
         return self
 
+    @staticmethod
+    def _clean_numeric(df: pd.DataFrame, col: str) -> pd.Series:
+        if col not in df:
+            return pd.Series(np.nan, index=df.index, dtype="float64")
+        series = pd.to_numeric(df[col], errors="coerce").astype("float64")
+        return series.replace([np.inf, -np.inf], np.nan)
+
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
         df = X.copy() if isinstance(X, pd.DataFrame) else pd.DataFrame(X)
         out = pd.DataFrame(index=df.index)
 
-        lat = pd.to_numeric(df["Latitude"], errors="coerce") if "Latitude" in df else pd.Series(np.nan, index=df.index)
-        lon = pd.to_numeric(df["Longitude"], errors="coerce") if "Longitude" in df else pd.Series(np.nan, index=df.index)
-        geo_missing = (lat.isna() | lon.isna() | (lat == 0) | (lon == 0)).astype("float64")
-        out["Latitude"] = lat.mask(lat == 0, np.nan)
-        out["Longitude"] = lon.mask(lon == 0, np.nan)
-        out["geo_missing"] = geo_missing
+        lat = self._clean_numeric(df, "Latitude")
+        lon = self._clean_numeric(df, "Longitude")
+        lat = lat.mask((lat == 0) | (lat < -90.0) | (lat > 90.0), np.nan)
+        lon = lon.mask((lon == 0) | (lon < -180.0) | (lon > 180.0), np.nan)
+        out["Latitude"] = lat
+        out["Longitude"] = lon
+        out["geo_missing"] = (lat.isna() | lon.isna()).astype("float64")
 
-        rating = (
-            pd.to_numeric(df["Aggregate rating"], errors="coerce")
-            if "Aggregate rating" in df
-            else pd.Series(np.nan, index=df.index)
-        )
-        out["is_rated"] = ((rating > 0) & rating.notna()).astype("float64")
-        out["Aggregate rating"] = rating.mask(rating <= 0, np.nan)
+        rating = self._clean_numeric(df, "Aggregate rating")
+        rating = rating.mask((rating <= 0.0) | (rating > 5.0), np.nan)
+        out["is_rated"] = rating.notna().astype("float64")
+        out["Aggregate rating"] = rating
 
-        cost = (
-            pd.to_numeric(df["Average Cost for two"], errors="coerce")
-            if "Average Cost for two" in df
-            else pd.Series(np.nan, index=df.index)
-        )
-        out["cost_missing"] = (cost.isna() | (cost <= 0)).astype("float64")
-        out["Average Cost for two"] = cost.mask(cost <= 0, np.nan)
+        cost = self._clean_numeric(df, "Average Cost for two")
+        cost = cost.mask(cost <= 0.0, np.nan)
+        out["cost_missing"] = cost.isna().astype("float64")
+        out["Average Cost for two"] = cost
 
-        votes = pd.to_numeric(df["Votes"], errors="coerce") if "Votes" in df else pd.Series(np.nan, index=df.index)
-        out["log_votes"] = np.log1p(votes.clip(lower=0))
+        votes = self._clean_numeric(df, "Votes")
+        votes = votes.mask(votes < 0.0, np.nan)
+        out["log_votes"] = np.log1p(votes)
 
-        price = (
-            pd.to_numeric(df["Price range"], errors="coerce")
-            if "Price range" in df
-            else pd.Series(np.nan, index=df.index)
-        )
-        out["Price range"] = price
+        price = self._clean_numeric(df, "Price range")
+        out["Price range"] = price.mask((price < 1.0) | (price > 4.0), np.nan)
 
         out["Has Table booking"] = (
             _encode_yes_no(df["Has Table booking"])
@@ -159,13 +160,14 @@ class RestaurantRawCleaner(BaseEstimator, TransformerMixin):
 
         for cat_col in ("City", "Locality"):
             if cat_col in df:
-                cleaned = df[cat_col].fillna("Unknown").astype(str).str.strip()
-                out[cat_col] = cleaned.replace("", "Unknown")
+                cleaned = df[cat_col].where(df[cat_col].notna(), "Unknown").astype(str).str.strip()
+                out[cat_col] = cleaned.replace({"": "Unknown", "nan": "Unknown", "None": "Unknown"})
             else:
                 out[cat_col] = pd.Series("Unknown", index=df.index, dtype="object")
 
         if "Restaurant Name" in df:
-            out["Restaurant Name"] = df["Restaurant Name"].fillna("").astype(str)
+            names = df["Restaurant Name"].where(df["Restaurant Name"].notna(), "").astype(str)
+            out["Restaurant Name"] = names
         else:
             out["Restaurant Name"] = pd.Series("", index=df.index, dtype="object")
 

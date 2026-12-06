@@ -1,0 +1,182 @@
+{
+  "disclaimer": "90.59% of dataset rows are located in India. Non-India slices have small sample sizes and fewer active classes; the model is NOT validated for international production deployment.",
+  "india": {
+    "strict_test_rows": 1724,
+    "accuracy": 0.5389,
+    "macro_f1_present_classes": 0.4577,
+    "top_3_accuracy": 0.8028
+  },
+  "non_india": {
+    "strict_test_rows": 184,
+    "accuracy": 0.5761,
+    "macro_f1_present_classes": 0.2347,
+    "top_3_accuracy": 0.8967
+  },
+  "countries": [
+    {
+      "country_code": 1,
+      "country_name": "India",
+      "train_rows": 6928,
+      "train_pct": 90.75,
+      "strict_test_rows": 1724,
+      "n_true_classes_present": 16,
+      "accuracy": 0.5389,
+      "macro_f1_present_classes": 0.4577,
+      "top_3_accuracy": 0.8028
+    },
+    {
+      "country_code": 216,
+      "country_name": "United States",
+      "train_rows": 327,
+      "train_pct": 4.28,
+      "strict_test_rows": 98,
+      "n_true_classes_present": 6,
+      "accuracy": 0.5612,
+      "macro_f1_present_classes": 0.3736,
+      "top_3_accuracy": 0.9286
+    },
+    {
+      "country_code": 215,
+      "country_name": "United Kingdom",
+      "train_rows": 62,
+      "train_pct": 0.81,
+      "strict_test_rows": 18,
+      "n_true_classes_present": 3,
+      "accuracy": 0.6111,
+      "macro_f1_present_classes": 0.2716,
+      "top_3_accuracy": 0.8333
+    },
+    {
+      "country_code": 30,
+      "country_name": "Brazil",
+      "train_rows": 46,
+      "train_pct": 0.6,
+      "strict_test_rows": 14,
+      "n_true_classes_present": 2,
+      "accuracy": 0.8571,
+      "macro_f1_present_classes": 0.48,
+      "top_3_accuracy": 0.9286
+    },
+    {
+      "country_code": 189,
+      "country_name": "South Africa",
+      "train_rows": 50,
+      "train_pct": 0.65,
+      "strict_test_rows": 10,
+      "n_true_classes_present": 4,
+      "accuracy": 0.3,
+      "macro_f1_present_classes": 0.125,
+      "top_3_accuracy": 0.8
+    },
+    {
+      "country_code": 214,
+      "country_name": "UAE",
+      "train_rows": 50,
+      "train_pct": 0.65,
+      "strict_test_rows": 10,
+      "n_true_classes_present": 3,
+      "accuracy": 0.9,
+      "macro_f1_present_classes": 0.641,
+      "top_3_accuracy": 0.9
+    },
+    {
+      "country_code": 148,
+      "country_name": "New Zealand",
+      "train_rows": 32,
+      "train_pct": 0.42,
+      "strict_test_rows": 8,
+      "n_true_classes_present": 3,
+      "accuracy": 0.375,
+      "macro_f1_present_classes": 0.2,
+      "top_3_accuracy": 0.875
+    },
+    {
+      "country_code": 14,
+      "country_name": "Australia",
+      "train_rows": 16,
+      "train_pct": 0.21,
+      "strict_test_rows": 8,
+      "n_true_classes_present": 1,
+      "accuracy": 0.25,
+      "macro_f1_present_classes": 0.4,
+      "top_3_accuracy": 1.0
+    },
+    {
+      "country_code": 162,
+      "country_name": "Philippines",
+      "train_rows": 16,
+      "train_pct": 0.21,
+      "strict_test_rows": 6,
+      "n_true_classes_present": 3,
+      "accuracy": 0.6667,
+      "macro_f1_present_classes": 0.5833,
+      "top_3_accuracy": 0.6667
+    },
+    {
+      "country_code": 208,
+      "country_name": "Turkey",
+      "train_rows": 30,
+      "train_pct": 0.39,
+      "strict_test_rows": 4,
+      "n_true_classes_present": 1,
+      "accuracy": 0.75,
+      "macro_f1_present_classes": 0.8571,
+      "top_3_accuracy": 1.0
+    },
+    {
+      "country_code": 166,
+      "country_name": "Qatar",
+      "train_rows": 16,
+      "train_pct": 0.21,
+      "strict_test_rows": 4,
+      "n_true_classes_present": 3,
+      "accuracy": 0.5,
+      "macro_f1_present_classes": 0.2222,
+      "top_3_accuracy": 0.75
+    },
+    {
+      "country_code": 94,
+      "country_name": "Indonesia",
+      "train_rows": 19,
+      "train_pct": 0.25,
+      "strict_test_rows": 2,
+      "n_true_classes_present": 1,
+      "accuracy": 1.0,
+      "macro_f1_present_classes": 1.0,
+      "top_3_accuracy": 1.0
+    },
+    {
+      "country_code": 184,
+      "country_name": "Singapore",
+      "train_rows": 19,
+      "train_pct": 0.25,
+      "strict_test_rows": 1,
+      "n_true_classes_present": 1,
+      "accuracy": 0.0,
+      "macro_f1_present_classes": 0.0,
+      "top_3_accuracy": 1.0
+    },
+    {
+      "country_code": 191,
+      "country_name": "Sri Lanka",
+      "train_rows": 19,
+      "train_pct": 0.25,
+      "strict_test_rows": 1,
+      "n_true_classes_present": 1,
+      "accuracy": 0.0,
+      "macro_f1_present_classes": 0.0,
+      "top_3_accuracy": 0.0
+    },
+    {
+      "country_code": 37,
+      "country_name": "Canada",
+      "train_rows": 4,
+      "train_pct": 0.05,
+      "strict_test_rows": 0,
+      "n_true_classes_present": 0,
+      "accuracy": NaN,
+      "macro_f1_present_classes": NaN,
+      "top_3_accuracy": NaN
+    }
+  ]
+}

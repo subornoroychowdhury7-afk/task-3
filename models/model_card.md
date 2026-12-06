@@ -6,6 +6,7 @@
 - **Artifact Path:** `models/cuisine_classifier.joblib` (SHA-256: `336a6a5760f961acc239c941fa76467098946f362ebf36175457ee06a464772a`)
 - **Training Data:** `data/raw/Dataset.csv` (SHA-256: `a6dd60a62021bf7e227a7998eb242b40e11b1919c0eb7d4039b1893c541bf33d`)
 - **Training Split Used for Packaged Artifact:** Strict-protocol training fold (`7,634` rows; `1,908` unseen-chain test rows held out so test-set reproduction can be verified directly after reload).
+- **Score Calibration Status:** Uncalibrated balanced-class softmax scores (`is_calibrated = false`). Post-hoc sigmoid/isotonic calibration degraded strict-CV Macro-F1 (`0.4402` -> `0.3753` / `0.3724`) by re-imposing majority-class priors.
 
 ## Target Classes (16 Frozen Labels)
 `American`, `Bakery`, `Cafe`, `Chinese`, `Continental`, `Desserts`, `Fast Food`, `Ice Cream`, `Italian`, `Mithai`, `Mughlai`, `North Indian`, `Other`, `Pizza`, `South Indian`, `Street Food`
@@ -37,11 +38,10 @@
 - scikit-learn: `1.9.1`
 - pandas: `3.1.2`
 - numpy: `2.5.5`
-- lightgbm: `4.7.0`
 - joblib: `1.6.0`
-- matplotlib: `3.11.2`
 
 ## Intended Use, Limitations & Biases
 - Predicts the **first-listed primary cuisine** across 15 major categories plus `Other`. Multi-cuisine venues list multiple labels where ordering can be arbitrary.
+- Top-3 candidates indicate competing primary-cuisine hypotheses, not three separate dishes guaranteed on a venue's menu.
 - Strongest on self-describing names (`Bakery`, `Ice Cream`, `Pizza`, `Cafe`); weakest on `Desserts` (`0.0800` F1) and `Italian` (`0.2338` F1).
-- Training data is **90.6% India-based**; Macro-F1 across present classes drops from `0.4577` (India) to `0.2347` (non-India).
+- Training data is **90.6% India-based**; Macro-F1 across present classes drops from `0.4577` (India) to `0.2347` (non-India). Not validated for international production use.

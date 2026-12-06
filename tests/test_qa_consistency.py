@@ -103,7 +103,7 @@ def test_all_figures_exist_and_meet_dpi_requirement() -> None:
     """All PNGs in reports/figures/ must be >= 200 DPI."""
     fig_dir = ROOT / "reports/figures"
     pngs = sorted(fig_dir.glob("*.png"))
-    assert len(pngs) == 7
+    assert len(pngs) >= 8
     for png in pngs:
         with Image.open(png) as im:
             dpi = im.info.get("dpi", (0, 0))

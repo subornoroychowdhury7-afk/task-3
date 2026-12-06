@@ -26,6 +26,31 @@ def test_build_chain_group_key_strips_branch_suffixes() -> None:
     assert build_chain_group_key(None) == "__unknown__"
 
 
+def test_build_chain_group_key_variations_and_non_merging() -> None:
+    """Verify case, spacing, branch variants, parent-brand caveats, and unrelated names."""
+    import numpy as np
+
+    # Case differences and leading/trailing spaces collapse identically.
+    assert build_chain_group_key("  SUBWAY  ") == build_chain_group_key("subway")
+    assert build_chain_group_key("McDonald's") == build_chain_group_key("  mcdonalds ")
+
+    # Diverse branch dash / parentheses suffixes resolve to shared base name.
+    assert build_chain_group_key("Moti Mahal Delux") == build_chain_group_key("Moti Mahal Delux - Kebab Trail")
+    assert build_chain_group_key("Zaffran (Downtown)") == build_chain_group_key("Zaffran - The Bristol Hotel")
+    assert build_chain_group_key("Citrus Cafe – Airport") == "citrus cafe"
+
+    # Missing names map safely to '__unknown__'.
+    assert build_chain_group_key(np.nan) == "__unknown__"
+    assert build_chain_group_key("   ") == "__unknown__"
+    assert build_chain_group_key("") == "__unknown__"
+
+    # Documented proxy limitation: distinct parent-brand wording does not aggressively merge,
+    # nor should unrelated names sharing a generic word collide.
+    assert build_chain_group_key("Pizza Hut") != build_chain_group_key("Pizza Hut Delivery")
+    assert build_chain_group_key("Cafe Mocha") != build_chain_group_key("Cafe Latte")
+    assert build_chain_group_key("Spice Garden") != build_chain_group_key("Spice Route")
+
+
 def test_splits_are_disjoint_and_chain_leak_free() -> None:
     """Strict split and inner CV folds share zero chain group keys and preserve all 16 classes."""
     if not DEFAULT_RAW_DATA_PATH.exists():

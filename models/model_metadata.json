@@ -1,0 +1,85 @@
+{
+  "package_version": "0.1.0",
+  "artifact_path": "models/cuisine_classifier.joblib",
+  "artifact_sha256": "336a6a5760f961acc239c941fa76467098946f362ebf36175457ee06a464772a",
+  "data_path": "data/raw/Dataset.csv",
+  "data_sha256": "a6dd60a62021bf7e227a7998eb242b40e11b1919c0eb7d4039b1893c541bf33d",
+  "model_family": "logistic_regression",
+  "hyperparameters": {
+    "features__preprocess__name_tfidf__min_df": 2,
+    "features__preprocess__name_tfidf__max_features": 10000,
+    "features__preprocess__name_tfidf__analyzer": "char",
+    "features__preprocess__city_ohe__min_frequency": 25,
+    "clf__class_weight": "balanced",
+    "clf__C": 8.0
+  },
+  "classes": [
+    "American",
+    "Bakery",
+    "Cafe",
+    "Chinese",
+    "Continental",
+    "Desserts",
+    "Fast Food",
+    "Ice Cream",
+    "Italian",
+    "Mithai",
+    "Mughlai",
+    "North Indian",
+    "Other",
+    "Pizza",
+    "South Indian",
+    "Street Food"
+  ],
+  "raw_feature_columns": [
+    "Restaurant Name",
+    "Country Code",
+    "City",
+    "Locality",
+    "Longitude",
+    "Latitude",
+    "Average Cost for two",
+    "Has Table booking",
+    "Has Online delivery",
+    "Price range",
+    "Aggregate rating",
+    "Votes"
+  ],
+  "task_spec": {
+    "task_id": "primary_first_listed_16class",
+    "target_scope": "primary_first_listed_cuisine",
+    "is_multilabel": false,
+    "is_calibrated": false,
+    "score_type": "uncalibrated_model_score"
+  },
+  "historical_strict_metrics": {
+    "n_test": 1908,
+    "accuracy": 0.5425,
+    "balanced_accuracy": 0.5169,
+    "macro_precision": 0.4948,
+    "macro_recall": 0.5169,
+    "macro_f1": 0.4963,
+    "macro_f1_ci95_low": 0.4686,
+    "macro_f1_ci95_high": 0.5198,
+    "n_bootstrap": 1000,
+    "weighted_precision": 0.5651,
+    "weighted_recall": 0.5425,
+    "weighted_f1": 0.5438,
+    "top_3_accuracy": 0.8118,
+    "without_other": {
+      "n_test": 1600,
+      "accuracy": 0.5719,
+      "macro_f1": 0.5253,
+      "macro_f1_ci95_low": 0.4942,
+      "macro_f1_ci95_high": 0.5521
+    }
+  },
+  "build_versions": {
+    "python": "3.12.9",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "integrity_note": "SHA-256 verification protects against accidental file corruption or unexpected modification when loading the committed repository artifact; it is not a cryptographic signature."
+}
