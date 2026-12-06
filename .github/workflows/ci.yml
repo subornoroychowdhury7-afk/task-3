@@ -1,0 +1,200 @@
+name: Task 3 CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-verify:
+    name: Full Pipeline, Checksum & Pytest Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Check Python imports
+        run: |
+          python -c "
+          import cuisine_clf
+          from cuisine_clf import data, features, modeling, evaluate, diagnostics, predict, optional_extensions
+          import streamlit, plotly, sklearn, pandas, numpy, joblib
+          from utils import app_helpers, input_validation, model_loader, visualization
+          print('All core, diagnostics, and Streamlit helper imports succeeded.')
+          "
+
+      - name: Verify model checksum and metadata
+        run: |
+          python -c "
+          from utils.model_loader import verify_and_load_model
+          bundle = verify_and_load_model()
+          assert bundle.ok, f'Model verification failed: {bundle.error_message}'
+          assert bundle.checksum_verified, 'SHA-256 verification did not succeed'
+          assert not bundle.dependency_warnings, f'Dependency warnings: {bundle.dependency_warnings}'
+          assert len(bundle.classes) == 16, f'Expected 16 classes, got {len(bundle.classes)}'
+          print(f'Verified artifact SHA-256: {bundle.actual_sha256}, classes={len(bundle.classes)}')
+          "
+
+      - name: Test inference pipeline (CLI demo and batch records)
+        run: |
+          python -m cuisine_clf.predict --demo
+          python -c "
+          from cuisine_clf.predict import HAND_MADE_EXAMPLES, predict_top_k
+          from utils.input_validation import get_sample_batch_csv_bytes, validate_uploaded_csv
+          preds = predict_top_k(HAND_MADE_EXAMPLES, top_k=3)
+          assert len(preds) == 5 and all(len(p['top_k']) == 3 for p in preds)
+          csv_res = validate_uploaded_csv(get_sample_batch_csv_bytes(), 'sample.csv')
+          assert csv_res.ok and csv_res.valid_df is not None
+          batch_preds = predict_top_k(csv_res.valid_df, top_k=3)
+          assert len(batch_preds) == 3
+          print('Inference CLI and batch API checks passed.')
+          "
+
+      - name: Run unit, CSV, inference, packaging, and QA pytest tests
+        run: pytest -v --ignore=tests/test_streamlit_app.py
+
+      - name: Execute Streamlit AppTests
+        run: pytest -v tests/test_streamlit_app.py
+
+  deploy-smoke-test:
+    name: Deployment Dependency Smoke Test (Runtime Only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install pinned runtime dependencies only
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify lean runtime exclusions and imports
+        run: |
+          python -c "
+          import importlib
+          forbidden = ['lightgbm', 'matplotlib', 'torch', 'jupyter', 'pytest', 'pptx', 'fitz']
+          present = []
+          for mod in forbidden:
+              try:
+                  importlib.import_module(mod)
+                  present.append(mod)
+              except ModuleNotFoundError:
+                  pass
+          assert not present, f'Dev packages leaked into requirements.txt runtime: {present}'
+          import cuisine_clf, streamlit, plotly
+          from utils import app_helpers, input_validation, model_loader, visualization
+          print('Verified lean runtime exclusions and imports.')
+          "
+
+      - name: Verify model checksum, inference, and AppTest pages in deployment runtime
+        run: |
+          python -c "
+          import streamlit as st
+          from streamlit.testing.v1 import AppTest
+          from cuisine_clf.predict import HAND_MADE_EXAMPLES, predict_top_k
+          from utils.input_validation import get_sample_batch_csv_bytes, validate_uploaded_csv
+          from utils.model_loader import verify_and_load_model
+
+          bundle = verify_and_load_model()
+          assert bundle.ok and bundle.checksum_verified and not bundle.dependency_warnings
+          assert len(predict_top_k(HAND_MADE_EXAMPLES, model=bundle.model, top_k=3)) == 5
+          csv_res = validate_uploaded_csv(get_sample_batch_csv_bytes(), 'sample.csv')
+          assert csv_res.ok and len(predict_top_k(csv_res.valid_df, model=bundle.model, top_k=3)) == 3
+
+          for rel in [
+              'app.py',
+              'pages/1_Individual_Prediction.py',
+              'pages/2_Batch_Prediction.py',
+              'pages/3_Model_Performance.py',
+              'pages/4_Model_Insights.py',
+              'pages/5_About_Project.py',
+          ]:
+              st.cache_resource.clear()
+              at = AppTest.from_file(rel, default_timeout=30)
+              at.run()
+              assert not at.exception, f'AppTest exception on {rel}: {at.exception}'
+              assert not at.error, f'Unexpected st.error on {rel}: {[e.value for e in at.error]}'
+          print('Deployment runtime AppTest and inference checks passed across all 6 pages.')
+          "
+
+      - name: Smoke test live Streamlit server startup and HTTP health
+        run: |
+          python -c "
+          import subprocess, time, urllib.error, urllib.request
+          proc = subprocess.Popen(
+              [
+                  'streamlit', 'run', 'app.py',
+                  '--server.headless', 'true',
+                  '--server.port', '8509',
+                  '--server.address', '127.0.0.1',
+                  '--browser.gatherUsageStats', 'false',
+              ],
+              stdout=subprocess.PIPE,
+              stderr=subprocess.PIPE,
+              text=True,
+          )
+          try:
+              for _ in range(60):
+                  if proc.poll() is not None:
+                      raise RuntimeError(f'Streamlit exited early with code {proc.returncode}')
+                  try:
+                      with urllib.request.urlopen('http://127.0.0.1:8509/_stcore/health', timeout=2.0) as resp:
+                          if resp.status == 200:
+                              print('Health HTTP 200:', resp.read().decode('utf-8', errors='replace').strip())
+                              break
+                  except (urllib.error.URLError, TimeoutError, OSError):
+                      time.sleep(0.5)
+              else:
+                  raise TimeoutError('Timed out waiting for Streamlit health check')
+
+              with urllib.request.urlopen('http://127.0.0.1:8509/', timeout=5.0) as resp:
+                  html = resp.read().decode('utf-8', errors='replace')
+                  assert resp.status == 200 and '<html' in html.lower() and len(html) > 500
+                  print(f'Root HTTP 200, length={len(html)} chars')
+          finally:
+              proc.terminate()
+              try:
+                  out, err = proc.communicate(timeout=10)
+              except subprocess.TimeoutExpired:
+                  proc.kill()
+                  out, err = proc.communicate(timeout=5)
+              print(out)
+              print(err)
+              assert 'Traceback' not in out and 'Traceback' not in err
+          "
