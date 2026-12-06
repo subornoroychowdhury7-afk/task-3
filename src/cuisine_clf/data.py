@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +13,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.model_selection import StratifiedGroupKFold, train_test_split
 
 # Use non-interactive backend when invoked from scripts or headless runners.
 if matplotlib.get_backend().lower() != "module://matplotlib_inline.backend_inline":
@@ -548,6 +551,311 @@ def run_data_audit(
     return summary
 
 
+# ---------------------------------------------------------------------------
+# Phase 2: Chain group key, frozen class vocabularies, and leakage-safe splits
+# ---------------------------------------------------------------------------
+
+OTHER_CLASS_LABEL = "Other"
+NON_FEATURE_COLUMNS = ("Cuisines",)
+
+
+def build_chain_group_key(name: object) -> str:
+    """Normalise Restaurant Name into a chain-grouping key, never used as a feature.
+
+    Strips trailing '(branch)' and ' - branch' suffixes iteratively, removes
+    punctuation, and collapses whitespace so outlets of the same chain stay in the
+    same CV/test fold.
+    """
+    raw = "" if name is None or (isinstance(name, float) and np.isnan(name)) else str(name)
+    s = raw.lower().strip()
+
+    # Iteratively drop trailing branch qualifiers while preserving non-empty core names.
+    for _ in range(3):
+        prev = s
+        candidate = re.sub(r"\s*\([^)]*\)\s*$", "", s).strip()
+        if candidate:
+            s = candidate
+        candidate = re.sub(r"\s+[-–—]\s+[^-–—]+$", "", s).strip()
+        if candidate:
+            s = candidate
+        if s == prev:
+            break
+
+    cleaned = re.sub(r"[^\w\s]", "", s)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    if not cleaned:
+        fallback = re.sub(r"[^\w\s]", "", raw.lower())
+        cleaned = re.sub(r"\s+", " ", fallback).strip()
+    return cleaned or "__unknown__"
+
+
+def prepare_labelled_and_unlabelled(
+    df: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
+    """Split raw dataset into labelled feature rows and unlabelled rows.
+
+    Returns:
+        X_labelled: Copy of labelled rows with 'Cuisines' removed to prevent leakage.
+        unlabelled_df: Copy of rows where 'Cuisines' is NaN (never used in train/test).
+        first_cuisine: First-listed cuisine string aligned to X_labelled.
+        chain_groups: Normalised chain group key aligned to X_labelled.
+    """
+    unlabelled_mask = df["Cuisines"].isna()
+    unlabelled_df = df.loc[unlabelled_mask].reset_index(drop=True).copy()
+    labelled_raw = df.loc[~unlabelled_mask].reset_index(drop=True).copy()
+
+    first_cuisine = extract_first_cuisine(labelled_raw["Cuisines"]).reset_index(drop=True)
+    chain_groups = labelled_raw["Restaurant Name"].map(build_chain_group_key)
+    X_labelled = labelled_raw.drop(columns=list(NON_FEATURE_COLUMNS)).copy()
+    return X_labelled, unlabelled_df, first_cuisine, chain_groups
+
+
+def freeze_top_k_vocabulary(train_first_cuisines: pd.Series, top_k: int) -> list[str]:
+    """Derive and deterministically order the top-K cuisines from training labels only."""
+    counts = train_first_cuisines.value_counts()
+    # Tie-break alphabetically after descending count so ordering is 100% deterministic.
+    ordered = sorted(counts.items(), key=lambda item: (-int(item[1]), str(item[0])))
+    return [name for name, _ in ordered[:top_k]]
+
+
+def map_to_frozen_target(
+    first_cuisines: pd.Series,
+    frozen_vocab: list[str],
+    other_label: str = OTHER_CLASS_LABEL,
+) -> pd.Series:
+    """Map raw first-listed cuisines onto a frozen vocabulary plus 'Other'."""
+    vocab_set = set(frozen_vocab)
+    return first_cuisines.where(first_cuisines.isin(vocab_set), other_label)
+
+
+@dataclass(frozen=True)
+class SplitDatasetBundle:
+    """Container holding leakage-checked splits, frozen vocabularies, and targets."""
+
+    X: pd.DataFrame
+    unlabelled_df: pd.DataFrame
+    first_cuisine: pd.Series
+    raw_cuisines: pd.Series
+    chain_groups: pd.Series
+    strict_train_idx: np.ndarray
+    strict_test_idx: np.ndarray
+    standard_train_idx: np.ndarray
+    standard_test_idx: np.ndarray
+    frozen_vocab_10: list[str]
+    frozen_vocab_15: list[str]
+    frozen_vocab_20: list[str]
+    y_11: pd.Series
+    y_16: pd.Series
+    y_21: pd.Series
+    inner_cv_folds: list[tuple[np.ndarray, np.ndarray]]
+
+
+def assert_no_leakage(
+    X: pd.DataFrame,
+    chain_groups: pd.Series,
+    strict_train_idx: np.ndarray,
+    strict_test_idx: np.ndarray,
+    standard_train_idx: np.ndarray,
+    standard_test_idx: np.ndarray,
+    inner_cv_folds: list[tuple[np.ndarray, np.ndarray]],
+) -> None:
+    """Enforce strict disjointness and zero chain-group leakage invariants."""
+    assert "Cuisines" not in X.columns, "Leakage: Cuisines column must not appear in X"
+    assert "chain_group_key" not in X.columns, "Leakage: chain group key must not appear in X"
+
+    n_total = len(X)
+    strict_tr_set = set(map(int, strict_train_idx))
+    strict_te_set = set(map(int, strict_test_idx))
+    assert strict_tr_set.isdisjoint(strict_te_set), "Strict train/test indices overlap"
+    assert len(strict_tr_set) + len(strict_te_set) == n_total, "Strict split omits rows"
+
+    std_tr_set = set(map(int, standard_train_idx))
+    std_te_set = set(map(int, standard_test_idx))
+    assert std_tr_set.isdisjoint(std_te_set), "Standard train/test indices overlap"
+    assert len(std_tr_set) + len(std_te_set) == n_total, "Standard split omits rows"
+
+    if "Restaurant ID" in X.columns:
+        assert set(X.iloc[strict_train_idx]["Restaurant ID"]).isdisjoint(
+            set(X.iloc[strict_test_idx]["Restaurant ID"])
+        ), "Restaurant ID leaked across strict train/test"
+        assert set(X.iloc[standard_train_idx]["Restaurant ID"]).isdisjoint(
+            set(X.iloc[standard_test_idx]["Restaurant ID"])
+        ), "Restaurant ID leaked across standard train/test"
+
+    strict_tr_groups = set(chain_groups.iloc[strict_train_idx])
+    strict_te_groups = set(chain_groups.iloc[strict_test_idx])
+    assert strict_tr_groups.isdisjoint(strict_te_groups), (
+        "Chain group leaked across strict train and test sets"
+    )
+
+    # Inner CV folds index relative to strict_train_idx.
+    train_groups = chain_groups.iloc[strict_train_idx].reset_index(drop=True)
+    for fold_idx, (itr, ival) in enumerate(inner_cv_folds):
+        itr_set = set(map(int, itr))
+        ival_set = set(map(int, ival))
+        assert itr_set.isdisjoint(ival_set), f"Inner fold {fold_idx} indices overlap"
+        g_tr = set(train_groups.iloc[itr])
+        g_val = set(train_groups.iloc[ival])
+        assert g_tr.isdisjoint(g_val), f"Chain group leaked in inner CV fold {fold_idx}"
+
+
+def build_splits_and_targets(
+    df: pd.DataFrame,
+    n_splits: int = 5,
+    random_state: int = RANDOM_STATE,
+) -> SplitDatasetBundle:
+    """Create strict grouped splits, freeze top-K vocabularies on strict train, and build standard split."""
+    unlabelled_mask = df["Cuisines"].isna()
+    raw_cuisines = df.loc[~unlabelled_mask, "Cuisines"].reset_index(drop=True)
+    X, unlabelled_df, first_cuisine, chain_groups = prepare_labelled_and_unlabelled(df)
+
+    # Temporarily collapse ultra-rare raw labels (< n_splits) only for split stratification
+    # so StratifiedGroupKFold does not rely on global top-K frequencies.
+    raw_counts = first_cuisine.value_counts()
+    y_strat = first_cuisine.where(first_cuisine.map(raw_counts) >= n_splits, "__strat_rare__")
+
+    outer_cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+    strict_train_idx, strict_test_idx = next(outer_cv.split(X, y_strat, chain_groups))
+
+    # Derive and freeze class vocabularies strictly from strict-protocol training rows.
+    train_fc = first_cuisine.iloc[strict_train_idx]
+    vocab_10 = freeze_top_k_vocabulary(train_fc, 10)
+    vocab_15 = freeze_top_k_vocabulary(train_fc, 15)
+    vocab_20 = freeze_top_k_vocabulary(train_fc, 20)
+
+    y_11 = map_to_frozen_target(first_cuisine, vocab_10)
+    y_16 = map_to_frozen_target(first_cuisine, vocab_15)
+    y_21 = map_to_frozen_target(first_cuisine, vocab_20)
+
+    # Inner grouped CV on strict training portion for tuning and ablations.
+    inner_cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+    X_strict_train = X.iloc[strict_train_idx].reset_index(drop=True)
+    y_strict_train = y_16.iloc[strict_train_idx].reset_index(drop=True)
+    groups_strict_train = chain_groups.iloc[strict_train_idx].reset_index(drop=True)
+    inner_cv_folds = list(inner_cv.split(X_strict_train, y_strict_train, groups_strict_train))
+
+    # Standard stratified random 80/20 split using the exact same frozen 16-class target.
+    all_positions = np.arange(len(X))
+    standard_train_idx, standard_test_idx = train_test_split(
+        all_positions,
+        test_size=0.20,
+        stratify=y_16,
+        random_state=random_state,
+    )
+
+    assert_no_leakage(
+        X=X,
+        chain_groups=chain_groups,
+        strict_train_idx=strict_train_idx,
+        strict_test_idx=strict_test_idx,
+        standard_train_idx=standard_train_idx,
+        standard_test_idx=standard_test_idx,
+        inner_cv_folds=inner_cv_folds,
+    )
+
+    return SplitDatasetBundle(
+        X=X,
+        unlabelled_df=unlabelled_df,
+        first_cuisine=first_cuisine,
+        raw_cuisines=raw_cuisines,
+        chain_groups=chain_groups,
+        strict_train_idx=strict_train_idx,
+        strict_test_idx=strict_test_idx,
+        standard_train_idx=standard_train_idx,
+        standard_test_idx=standard_test_idx,
+        frozen_vocab_10=vocab_10,
+        frozen_vocab_15=vocab_15,
+        frozen_vocab_20=vocab_20,
+        y_11=y_11,
+        y_16=y_16,
+        y_21=y_21,
+        inner_cv_folds=inner_cv_folds,
+    )
+
+
+def summarize_splits(bundle: SplitDatasetBundle) -> dict[str, Any]:
+    """Quantify split balances, frozen class vocabularies, and standard-split chain leakage."""
+    std_tr_groups = bundle.chain_groups.iloc[bundle.standard_train_idx]
+    std_te_groups = bundle.chain_groups.iloc[bundle.standard_test_idx]
+    std_tr_y = bundle.y_16.iloc[bundle.standard_train_idx]
+    std_te_y = bundle.y_16.iloc[bundle.standard_test_idx]
+
+    # Lookup most common training label per chain group to measure chain memorisation risk.
+    chain_lookup = (
+        pd.DataFrame({"grp": std_tr_groups, "y": std_tr_y})
+        .groupby("grp")["y"]
+        .agg(lambda s: s.value_counts().index[0])
+        .to_dict()
+    )
+    leaked_mask = std_te_groups.isin(chain_lookup)
+    leaked_preds = std_te_groups.loc[leaked_mask].map(chain_lookup)
+    leaked_acc = float((leaked_preds == std_te_y.loc[leaked_mask]).mean())
+
+    strict_tr_counts = bundle.y_16.iloc[bundle.strict_train_idx].value_counts().to_dict()
+    strict_te_counts = bundle.y_16.iloc[bundle.strict_test_idx].value_counts().to_dict()
+    std_tr_counts = std_tr_y.value_counts().to_dict()
+    std_te_counts = std_te_y.value_counts().to_dict()
+
+    return {
+        "n_labelled": int(len(bundle.X)),
+        "n_unlabelled_excluded": int(len(bundle.unlabelled_df)),
+        "n_unique_chain_groups": int(bundle.chain_groups.nunique()),
+        "strict_split": {
+            "train_rows": int(len(bundle.strict_train_idx)),
+            "test_rows": int(len(bundle.strict_test_idx)),
+            "test_pct": round(100.0 * len(bundle.strict_test_idx) / len(bundle.X), 2),
+            "train_chain_groups": int(bundle.chain_groups.iloc[bundle.strict_train_idx].nunique()),
+            "test_chain_groups": int(bundle.chain_groups.iloc[bundle.strict_test_idx].nunique()),
+            "shared_chain_groups": int(
+                len(
+                    set(bundle.chain_groups.iloc[bundle.strict_train_idx])
+                    & set(bundle.chain_groups.iloc[bundle.strict_test_idx])
+                )
+            ),
+            "inner_cv_n_splits": len(bundle.inner_cv_folds),
+        },
+        "standard_split": {
+            "train_rows": int(len(bundle.standard_train_idx)),
+            "test_rows": int(len(bundle.standard_test_idx)),
+            "test_pct": round(100.0 * len(bundle.standard_test_idx) / len(bundle.X), 2),
+            "test_rows_sharing_chain_with_train": int(leaked_mask.sum()),
+            "test_pct_sharing_chain_with_train": round(100.0 * float(leaked_mask.mean()), 2),
+            "chain_name_lookup_accuracy_on_leaked": round(leaked_acc, 4),
+        },
+        "frozen_vocabularies": {
+            "top_10": bundle.frozen_vocab_10,
+            "top_15": bundle.frozen_vocab_15,
+            "top_20": bundle.frozen_vocab_20,
+            "n_classes_main": len(bundle.frozen_vocab_15) + 1,
+        },
+        "class_distribution_y16": {
+            cls: {
+                "strict_train": int(strict_tr_counts.get(cls, 0)),
+                "strict_test": int(strict_te_counts.get(cls, 0)),
+                "standard_train": int(std_tr_counts.get(cls, 0)),
+                "standard_test": int(std_te_counts.get(cls, 0)),
+            }
+            for cls in [*bundle.frozen_vocab_15, OTHER_CLASS_LABEL]
+        },
+    }
+
+
+def run_phase2_splits(
+    data_path: str | Path = DEFAULT_RAW_DATA_PATH,
+    metrics_dir: str | Path = Path("reports/metrics"),
+) -> dict[str, Any]:
+    """Build splits and frozen vocabularies, assert leakage invariants, and save summary JSON."""
+    metrics_path = Path(metrics_dir)
+    metrics_path.mkdir(parents=True, exist_ok=True)
+    df, _ = load_raw_dataset(data_path)
+    bundle = build_splits_and_targets(df)
+    summary = summarize_splits(bundle)
+    with (metrics_path / "split_summary.json").open("w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2)
+    return summary
+
+
 if __name__ == "__main__":
     audit_result = run_data_audit()
-    print(json.dumps(audit_result, indent=2))
+    split_result = run_phase2_splits()
+    print(json.dumps({"audit_rows": audit_result["shape"], "splits": split_result}, indent=2))

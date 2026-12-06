@@ -1,0 +1,174 @@
+{
+  "n_labelled": 9542,
+  "n_unlabelled_excluded": 9,
+  "n_unique_chain_groups": 7350,
+  "strict_split": {
+    "train_rows": 7634,
+    "test_rows": 1908,
+    "test_pct": 20.0,
+    "train_chain_groups": 5886,
+    "test_chain_groups": 1464,
+    "shared_chain_groups": 0,
+    "inner_cv_n_splits": 5
+  },
+  "standard_split": {
+    "train_rows": 7633,
+    "test_rows": 1909,
+    "test_pct": 20.01,
+    "test_rows_sharing_chain_with_train": 525,
+    "test_pct_sharing_chain_with_train": 27.5,
+    "chain_name_lookup_accuracy_on_leaked": 0.8571
+  },
+  "frozen_vocabularies": {
+    "top_10": [
+      "North Indian",
+      "Chinese",
+      "Fast Food",
+      "Bakery",
+      "Cafe",
+      "American",
+      "South Indian",
+      "Mithai",
+      "Pizza",
+      "Continental"
+    ],
+    "top_15": [
+      "North Indian",
+      "Chinese",
+      "Fast Food",
+      "Bakery",
+      "Cafe",
+      "American",
+      "South Indian",
+      "Mithai",
+      "Pizza",
+      "Continental",
+      "Street Food",
+      "Italian",
+      "Mughlai",
+      "Ice Cream",
+      "Desserts"
+    ],
+    "top_20": [
+      "North Indian",
+      "Chinese",
+      "Fast Food",
+      "Bakery",
+      "Cafe",
+      "American",
+      "South Indian",
+      "Mithai",
+      "Pizza",
+      "Continental",
+      "Street Food",
+      "Italian",
+      "Mughlai",
+      "Ice Cream",
+      "Desserts",
+      "Burger",
+      "Raw Meats",
+      "Biryani",
+      "Beverages",
+      "Finger Food"
+    ],
+    "n_classes_main": 16
+  },
+  "class_distribution_y16": {
+    "North Indian": {
+      "strict_train": 2393,
+      "strict_test": 599,
+      "standard_train": 2393,
+      "standard_test": 599
+    },
+    "Chinese": {
+      "strict_train": 684,
+      "strict_test": 171,
+      "standard_train": 684,
+      "standard_test": 171
+    },
+    "Fast Food": {
+      "strict_train": 537,
+      "strict_test": 135,
+      "standard_train": 537,
+      "standard_test": 135
+    },
+    "Bakery": {
+      "strict_train": 496,
+      "strict_test": 125,
+      "standard_train": 497,
+      "standard_test": 124
+    },
+    "Cafe": {
+      "strict_train": 493,
+      "strict_test": 124,
+      "standard_train": 494,
+      "standard_test": 123
+    },
+    "American": {
+      "strict_train": 224,
+      "strict_test": 54,
+      "standard_train": 222,
+      "standard_test": 56
+    },
+    "South Indian": {
+      "strict_train": 209,
+      "strict_test": 53,
+      "standard_train": 210,
+      "standard_test": 52
+    },
+    "Mithai": {
+      "strict_train": 197,
+      "strict_test": 49,
+      "standard_train": 197,
+      "standard_test": 49
+    },
+    "Pizza": {
+      "strict_train": 193,
+      "strict_test": 39,
+      "standard_train": 186,
+      "standard_test": 46
+    },
+    "Continental": {
+      "strict_train": 188,
+      "strict_test": 47,
+      "standard_train": 188,
+      "standard_test": 47
+    },
+    "Street Food": {
+      "strict_train": 188,
+      "strict_test": 48,
+      "standard_train": 189,
+      "standard_test": 47
+    },
+    "Italian": {
+      "strict_train": 187,
+      "strict_test": 47,
+      "standard_train": 187,
+      "standard_test": 47
+    },
+    "Mughlai": {
+      "strict_train": 172,
+      "strict_test": 43,
+      "standard_train": 172,
+      "standard_test": 43
+    },
+    "Ice Cream": {
+      "strict_train": 142,
+      "strict_test": 36,
+      "standard_train": 142,
+      "standard_test": 36
+    },
+    "Desserts": {
+      "strict_train": 120,
+      "strict_test": 30,
+      "standard_train": 120,
+      "standard_test": 30
+    },
+    "Other": {
+      "strict_train": 1211,
+      "strict_test": 308,
+      "standard_train": 1215,
+      "standard_test": 304
+    }
+  }
+}
