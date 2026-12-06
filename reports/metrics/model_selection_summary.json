@@ -29,7 +29,7 @@
       "cv_balanced_acc_mean": 0.4417,
       "oof_macro_f1_without_other": 0.4595,
       "oof_accuracy_without_other": 0.5164,
-      "search_seconds": 112.06
+      "search_seconds": 121.76
     },
     "random_forest": {
       "model_family": "random_forest",
@@ -47,7 +47,7 @@
       "cv_balanced_acc_mean": 0.3927,
       "oof_macro_f1_without_other": 0.4146,
       "oof_accuracy_without_other": 0.5318,
-      "search_seconds": 113.54
+      "search_seconds": 393.82
     },
     "lightgbm": {
       "model_family": "lightgbm",
@@ -66,7 +66,7 @@
       "cv_balanced_acc_mean": 0.4346,
       "oof_macro_f1_without_other": 0.4457,
       "oof_accuracy_without_other": 0.5107,
-      "search_seconds": 145.71
+      "search_seconds": 189.05
     }
   }
 }
