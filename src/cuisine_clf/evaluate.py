@@ -6,10 +6,18 @@ import json
 from pathlib import Path
 from typing import Any
 
-import matplotlib
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+try:
+    import matplotlib
+    import matplotlib.pyplot as plt
+
+    if matplotlib.get_backend().lower() != "module://matplotlib_inline.backend_inline":
+        matplotlib.use("Agg", force=False)
+except ImportError:  # pragma: no cover - plotting only needed for evaluation figures
+    matplotlib = None  # type: ignore[assignment]
+    plt = None  # type: ignore[assignment]
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import (
     accuracy_score,
@@ -35,9 +43,6 @@ from cuisine_clf.data import (
 )
 from cuisine_clf.features import FeatureSetMode, build_feature_preprocessor
 from cuisine_clf.modeling import build_estimator, build_pipeline_from_selection
-
-if matplotlib.get_backend().lower() != "module://matplotlib_inline.backend_inline":
-    matplotlib.use("Agg", force=False)
 
 
 def bootstrap_macro_f1_ci(

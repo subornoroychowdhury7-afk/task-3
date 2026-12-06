@@ -9,15 +9,20 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import matplotlib
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold, train_test_split
 
-# Use non-interactive backend when invoked from scripts or headless runners.
-if matplotlib.get_backend().lower() != "module://matplotlib_inline.backend_inline":
-    matplotlib.use("Agg", force=False)
+try:
+    import matplotlib
+    import matplotlib.pyplot as plt
+
+    # Use non-interactive backend when invoked from scripts or headless runners.
+    if matplotlib.get_backend().lower() != "module://matplotlib_inline.backend_inline":
+        matplotlib.use("Agg", force=False)
+except ImportError:  # pragma: no cover - plotting only needed for EDA figures
+    matplotlib = None  # type: ignore[assignment]
+    plt = None  # type: ignore[assignment]
 
 RANDOM_STATE = 42
 DEFAULT_RAW_DATA_PATH = Path("data/raw/Dataset.csv")

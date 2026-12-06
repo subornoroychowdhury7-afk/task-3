@@ -1,0 +1,66 @@
+{
+  "multilabel_top20_ovr": {
+    "n_labels": 20,
+    "frozen_individual_cuisines": [
+      "North Indian",
+      "Chinese",
+      "Fast Food",
+      "Mughlai",
+      "Italian",
+      "Continental",
+      "Bakery",
+      "Cafe",
+      "Desserts",
+      "South Indian",
+      "Street Food",
+      "American",
+      "Pizza",
+      "Mithai",
+      "Burger",
+      "Thai",
+      "Asian",
+      "Beverages",
+      "Ice Cream",
+      "Mexican"
+    ],
+    "strict_test_rows": 1908,
+    "strict_test_rows_with_at_least_one_label": 1775,
+    "micro_f1": 0.5686,
+    "macro_f1": 0.4951,
+    "samples_f1": 0.5315,
+    "hamming_loss": 0.0897,
+    "jaccard_samples": 0.437,
+    "jaccard_macro": 0.3502,
+    "fit_seconds": 8.99
+  },
+  "pytorch_mlp_comparison": {
+    "available": true,
+    "torch_version": "2.15.0+cpu",
+    "architecture": "Linear(in, 128) -> ReLU -> Dropout(0.35) -> Linear(128, 16)",
+    "selected_epochs": 20,
+    "inner_val_macro_f1": 0.4827,
+    "fit_seconds": 20.76,
+    "strict_test_metrics": {
+      "n_test": 1908,
+      "accuracy": 0.5404,
+      "balanced_accuracy": 0.5122,
+      "macro_precision": 0.5001,
+      "macro_recall": 0.5122,
+      "macro_f1": 0.4978,
+      "macro_f1_ci95_low": 0.4673,
+      "macro_f1_ci95_high": 0.5214,
+      "n_bootstrap": 1000,
+      "weighted_precision": 0.5582,
+      "weighted_recall": 0.5404,
+      "weighted_f1": 0.5412,
+      "top_3_accuracy": 0.8197,
+      "without_other": {
+        "n_test": 1600,
+        "accuracy": 0.5656,
+        "macro_f1": 0.5242,
+        "macro_f1_ci95_low": 0.4916,
+        "macro_f1_ci95_high": 0.55
+      }
+    }
+  }
+}
