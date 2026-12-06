@@ -5,7 +5,6 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
-from cuisine_clf.predict import InputValidationError, predict_top_k
 from utils.app_helpers import (
     APP_NAME,
     CALIBRATION_DISCLAIMER,
@@ -14,6 +13,7 @@ from utils.app_helpers import (
     apply_custom_css,
     render_sidebar_status,
 )
+from cuisine_clf.predict import InputValidationError, predict_top_k  # noqa: E402
 from utils.input_validation import (
     MAX_CSV_ROWS,
     MAX_CSV_UPLOAD_BYTES,

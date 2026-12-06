@@ -78,15 +78,15 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 ```
 
 ### 3. Google Colab / Anaconda
-- **Anaconda:** `conda env create -f environment.yml && conda activate cuisine-clf && pip install --no-deps -e .`
+- **Anaconda:** `conda env create -f docs/environment.yml && conda activate cuisine-clf && pip install --no-deps -e .`
 - **Google Colab:** Open `notebooks/Task3_Cuisine_Classification.ipynb` in Colab; Cell 1 clones the repo and installs dependencies with a `files.upload()` fallback if `data/raw/Dataset.csv` is missing.
 
 ---
 
 ## Required Dependencies
 
-- **Streamlit Runtime (`requirements.txt`):** `streamlit==1.68.0`, `plotly==7.2.0`, `numpy==2.5.5`, `pandas==3.1.2`, `scipy==1.18.1`, `scikit-learn==1.9.1`, `joblib==1.6.0`, `Pillow==13.0.0`, and `-e .` (`cuisine_clf`). Training-only and dev packages (`lightgbm`, `xgboost`, `matplotlib`, `seaborn`, `jupyter`, `pytest`, `python-pptx`, `pymupdf`) are separated into `requirements-dev.txt`.
-- **System Packages (`packages.txt`):** No extra Debian/Ubuntu OS packages required.
+- **Streamlit Runtime (`requirements.txt`):** `streamlit==1.68.0`, `plotly==7.2.0`, `numpy==2.5.5`, `pandas==3.1.2`, `scipy==1.18.1`, `scikit-learn==1.9.1`, `joblib==1.6.0`, `Pillow==13.0.0`, and `.` (`cuisine_clf`). Training-only and dev packages (`lightgbm`, `xgboost`, `matplotlib`, `seaborn`, `jupyter`, `pytest`, `python-pptx`, `pymupdf`) are separated into `requirements-dev.txt`.
+- **System Packages:** No extra Debian/Ubuntu OS packages required (`packages.txt` is omitted so Streamlit Community Cloud skips `apt-get`).
 
 ---
 
@@ -102,7 +102,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
    - **Main file path:** `app.py`
    - **Python version (Advanced settings):** `3.12`
 4. Leave **Secrets** empty (no API keys or credentials are used).
-5. Click **Deploy** — Streamlit Cloud will install `requirements.txt` (including `cuisine_clf` via `-e .`) and launch `app.py` using `.streamlit/config.toml`.
+5. Click **Deploy** — Streamlit Cloud will install `requirements.txt` (including `cuisine_clf` via `.`) and launch `app.py` using `.streamlit/config.toml`.
 
 ---
 
@@ -110,7 +110,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 
 - **`Model metadata file is missing` or `Checksum mismatch`:** Ensure both `models/cuisine_classifier.joblib` and `models/model_metadata.json` are present and unmodified. Never replace `cuisine_classifier.joblib` without regenerating `model_metadata.json` via `python -m cuisine_clf.predict --package`.
 - **`scikit-learn` / `numpy` deserialization error:** The packaged model was serialized with `scikit-learn==1.9.1`, `numpy==2.5.5`, and `joblib==1.6.0`. Install pinned versions from `requirements.txt` in a clean virtual environment rather than mixing global site-packages.
-- **`ModuleNotFoundError: No module named 'cuisine_clf'`:** Run from the repository root (`cd task-3`), install with `pip install -r requirements.txt` (which runs `-e .`), or ensure `src/` exists alongside `app.py`.
+- **`ModuleNotFoundError: No module named 'cuisine_clf'`:** Run from the repository root (`cd task-3`), install with `pip install -r requirements.txt` (which installs `.`), or ensure `src/` exists alongside `app.py`.
 - **Batch CSV upload rejected:** Files must be valid UTF-8 or Latin-1 `.csv`, under `2 MB` and `2,000` rows, and contain at least one recognised restaurant feature column (e.g., `Restaurant Name`, `City`, `Country Code`, `Price range`).
 
 ---
@@ -144,12 +144,11 @@ task-3/
 │   ├── model_metadata.json                           # Artifact SHA-256, schema & build versions
 │   └── model_card.md                                 # Model card & calibration notice
 ├── .streamlit/config.toml                            # Light theme & 5 MB upload ceiling
-├── packages.txt                                      # OS-level dependency manifest (none needed)
 ├── requirements.txt                                  # Lean Streamlit runtime dependencies
 ├── requirements-dev.txt                              # Full training/notebook/QA dependencies
 ├── pyproject.toml                                    # Package metadata & pytest config
 ├── data/raw/Dataset.csv                              # Untouched raw dataset (9,551 rows)
-├── docs/                                             # Brief PDF & project plan
+├── docs/                                             # Brief PDF, project plan & environment.yml
 ├── notebooks/Task3_Cuisine_Classification.ipynb      # Fully executed analysis notebook
 ├── reports/                                          # Presentation PPTX, figures & metrics JSON/CSV
 └── tests/                                            # Automated ML, CSV, security & AppTest suite

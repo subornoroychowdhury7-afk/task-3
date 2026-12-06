@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from cuisine_clf.predict import HAND_MADE_EXAMPLES, InputValidationError, predict_top_k
 from utils.app_helpers import (
     APP_NAME,
     CALIBRATION_DISCLAIMER,
@@ -17,6 +16,7 @@ from utils.app_helpers import (
     get_country_options,
     render_sidebar_status,
 )
+from cuisine_clf.predict import HAND_MADE_EXAMPLES, InputValidationError, predict_top_k  # noqa: E402
 from utils.input_validation import validate_single_restaurant_inputs
 from utils.model_loader import get_cached_model
 from utils.visualization import plot_top_k_scores
