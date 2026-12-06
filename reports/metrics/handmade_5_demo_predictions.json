@@ -1,0 +1,112 @@
+[
+  {
+    "restaurant_name": "Tandoor Haveli",
+    "city": "New Delhi",
+    "predicted_cuisine": "North Indian",
+    "top_k": [
+      {
+        "rank": 1,
+        "cuisine": "North Indian",
+        "probability": 0.6705
+      },
+      {
+        "rank": 2,
+        "cuisine": "Mughlai",
+        "probability": 0.122
+      },
+      {
+        "rank": 3,
+        "cuisine": "Italian",
+        "probability": 0.0904
+      }
+    ]
+  },
+  {
+    "restaurant_name": "Bella Napoli Woodfire Pizza",
+    "city": "Mumbai",
+    "predicted_cuisine": "Italian",
+    "top_k": [
+      {
+        "rank": 1,
+        "cuisine": "Italian",
+        "probability": 0.4904
+      },
+      {
+        "rank": 2,
+        "cuisine": "Pizza",
+        "probability": 0.2875
+      },
+      {
+        "rank": 3,
+        "cuisine": "Continental",
+        "probability": 0.1142
+      }
+    ]
+  },
+  {
+    "restaurant_name": "Golden Dragon Wok",
+    "city": "Bangalore",
+    "predicted_cuisine": "Chinese",
+    "top_k": [
+      {
+        "rank": 1,
+        "cuisine": "Chinese",
+        "probability": 0.9821
+      },
+      {
+        "rank": 2,
+        "cuisine": "Other",
+        "probability": 0.0032
+      },
+      {
+        "rank": 3,
+        "cuisine": "Pizza",
+        "probability": 0.003
+      }
+    ]
+  },
+  {
+    "restaurant_name": "Sugar & Crumb Bakery",
+    "city": "Gurgaon",
+    "predicted_cuisine": "Bakery",
+    "top_k": [
+      {
+        "rank": 1,
+        "cuisine": "Bakery",
+        "probability": 0.9903
+      },
+      {
+        "rank": 2,
+        "cuisine": "Cafe",
+        "probability": 0.002
+      },
+      {
+        "rank": 3,
+        "cuisine": "Fast Food",
+        "probability": 0.0013
+      }
+    ]
+  },
+  {
+    "restaurant_name": "Bean & Brew Coffee House",
+    "city": "Austin",
+    "predicted_cuisine": "Other",
+    "top_k": [
+      {
+        "rank": 1,
+        "cuisine": "Other",
+        "probability": 0.3461
+      },
+      {
+        "rank": 2,
+        "cuisine": "Italian",
+        "probability": 0.3448
+      },
+      {
+        "rank": 3,
+        "cuisine": "American",
+        "probability": 0.2908
+      }
+    ]
+  }
+]

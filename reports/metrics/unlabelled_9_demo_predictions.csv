@@ -1,0 +1,10 @@
+Restaurant ID,Restaurant Name,City,Country Code,unverified_top1,unverified_top1_prob,unverified_top2,unverified_top2_prob,unverified_top3,unverified_top3_prob,verification_status
+17284105,Cookie Shoppe,Albany,216,Other,0.7405,Chinese,0.1783,American,0.0265,UNVERIFIED (ground-truth Cuisines is NaN)
+17284211,Pearly's Famous Country Cookng,Albany,216,Other,0.7865,American,0.1047,Pizza,0.0531,UNVERIFIED (ground-truth Cuisines is NaN)
+17284158,Jimmie's Hot Dogs,Albany,216,American,0.5472,Other,0.3004,Chinese,0.0488,UNVERIFIED (ground-truth Cuisines is NaN)
+17374552,Corkscrew Cafe,Gainesville,216,American,0.7994,Other,0.1177,Italian,0.0657,UNVERIFIED (ground-truth Cuisines is NaN)
+17501439,Dovetail,Macon,216,American,0.6304,Other,0.3377,Pizza,0.0134,UNVERIFIED (ground-truth Cuisines is NaN)
+17606621,HI Lite Bar & Lounge,Miller,216,Other,0.6007,Pizza,0.1799,Chinese,0.1236,UNVERIFIED (ground-truth Cuisines is NaN)
+17059060,Hillstone,Orlando,216,Italian,0.6772,American,0.2608,Other,0.0394,UNVERIFIED (ground-truth Cuisines is NaN)
+17142698,Leonard's Bakery,Rest of Hawaii,216,Other,0.4281,Desserts,0.1741,American,0.1287,UNVERIFIED (ground-truth Cuisines is NaN)
+17616465,Tybee Island Social Club,Savannah,216,Other,0.6002,American,0.1455,Desserts,0.1427,UNVERIFIED (ground-truth Cuisines is NaN)
