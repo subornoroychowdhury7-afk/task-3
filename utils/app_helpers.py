@@ -20,6 +20,7 @@ METRICS_DIR = ROOT_DIR / "reports" / "metrics"
 FIGURES_DIR = ROOT_DIR / "reports" / "figures"
 MODELS_DIR = ROOT_DIR / "models"
 REPO_URL = "https://github.com/subornoroychowdhury7-afk/task-3"
+LIVE_APP_URL = "https://task003.streamlit.app/"
 
 APP_NAME = "CuisineIQ — AI Restaurant Cuisine Intelligence"
 APP_TAGLINE = "Intelligent Cuisine Prediction Powered by Machine Learning"
@@ -157,5 +158,5 @@ def render_sidebar_status(model_bundle: Any | None = None) -> None:
         st.divider()
         st.caption(
             "Cognifyz Technologies ML Internship — Task 3\n\n"
-            f"[GitHub Repository]({REPO_URL})"
+            f"[Live Streamlit App]({LIVE_APP_URL}) · [GitHub Repository]({REPO_URL})"
         )

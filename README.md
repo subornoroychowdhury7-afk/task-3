@@ -1,6 +1,12 @@
 # CuisineIQ — Restaurant Cuisine Classification (Cognifyz ML Internship, Task 3)
 
+[![Task 3 CI](https://github.com/subornoroychowdhury7-afk/task-3/actions/workflows/ci.yml/badge.svg)](https://github.com/subornoroychowdhury7-afk/task-3/actions/workflows/ci.yml)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://task003.streamlit.app/)
+
 **Intelligent Cuisine Prediction Powered by Machine Learning**
+
+- **Live Web Application:** [https://task003.streamlit.app/](https://task003.streamlit.app/)
+- **Continuous Integration:** [Task 3 CI (`ci.yml`)](https://github.com/subornoroychowdhury7-afk/task-3/actions/workflows/ci.yml)
 
 An end-to-end, leakage-protected machine learning classification system and multi-page **Streamlit** web application (`CuisineIQ`) that predicts a restaurant's **primary (first-listed) cuisine** from directory metadata and restaurant names (`data/raw/Dataset.csv`), backed by automated validation, SHA-256 artifact integrity verification, probability calibration analysis, geographic bias audits, and comprehensive tests.
 
@@ -92,7 +98,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 
 ## Deploying to Streamlit Community Cloud
 
-> **Status note:** This repository is configured and tested locally for Streamlit Community Cloud deployment; live public hosting happens when you connect your GitHub repository on Streamlit Cloud.
+> **Live Deployment:** Deployed on Streamlit Community Cloud at [https://task003.streamlit.app/](https://task003.streamlit.app/). To redeploy or host your own fork cleanly:
 
 1. Push the committed `main` branch to `https://github.com/subornoroychowdhury7-afk/task-3`.
 2. Sign in to [share.streamlit.io](https://share.streamlit.io/) with your GitHub account and click **Create app**.
@@ -143,6 +149,7 @@ task-3/
 │   ├── cuisine_classifier.joblib                     # Packaged strict-train Pipeline
 │   ├── model_metadata.json                           # Artifact SHA-256, schema & build versions
 │   └── model_card.md                                 # Model card & calibration notice
+├── .github/workflows/ci.yml                          # GitHub Actions CI & runtime smoke test
 ├── .streamlit/config.toml                            # Light theme & 5 MB upload ceiling
 ├── requirements.txt                                  # Lean Streamlit runtime dependencies
 ├── requirements-dev.txt                              # Full training/notebook/QA dependencies

@@ -8,6 +8,7 @@ from utils.app_helpers import (
     APP_NAME,
     CALIBRATION_DISCLAIMER,
     GEOGRAPHIC_DISCLAIMER,
+    LIVE_APP_URL,
     MULTICUISINE_DISCLAIMER,
     REPO_URL,
     apply_custom_css,
@@ -40,7 +41,9 @@ st.markdown(
     this application predicts a restaurant's primary cuisine from directory metadata and exposes all
     evaluation benchmarks, bias audits, and packaging checks transparently.
 
+    - **Live Streamlit App:** [{LIVE_APP_URL}]({LIVE_APP_URL})
     - **GitHub Repository:** [{REPO_URL}]({REPO_URL})
+    - **Automated CI Workflow:** [Task 3 CI (`ci.yml`)]({REPO_URL}/actions/workflows/ci.yml)
     - **Inference Entrypoint:** `app.py` (calling `cuisine_clf.predict` and `utils.model_loader`)
     """
 )
